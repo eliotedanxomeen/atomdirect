@@ -1,0 +1,1641 @@
+﻿<Application x:Class="Amuse.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Amuse.App"
+             xmlns:System="clr-namespace:System;assembly=mscorlib"
+             xmlns:CoreCommon="clr-namespace:TensorStack.Common;assembly=TensorStack.Common"
+             xmlns:CommonControls="clr-namespace:TensorStack.WPF.Controls;assembly=TensorStack.WPF"
+             xmlns:AmuseCommon="clr-namespace:Amuse.Common;assembly=Amuse.Common"
+             xmlns:Common="clr-namespace:Amuse.App.Common"
+             xmlns:Controls="clr-namespace:Amuse.App.Controls"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <!--TensorStack.WPF-->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/TensorStack.WPF;component/ThemeDefault.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!--Images-->
+            <BitmapImage x:Key="ImageIcon" UriSource="pack://application:,,,/Amuse;component/Images/Icon.png" />
+
+            <!--Fonts-->
+            <FontFamily x:Key="FontAwesomeBrands">pack://application:,,,/Amuse;component/Fonts/Brands-Regular-400.otf#Font Awesome 7 Brands</FontFamily>
+            <FontFamily x:Key="FontAwesomeLight">pack://application:,,,/Amuse;component/Fonts/Light-300.otf#Font Awesome 7 Pro Light</FontFamily>
+            <FontFamily x:Key="FontAwesomeRegular">pack://application:,,,/Amuse;component/Fonts/Regular-400.otf#Font Awesome 7 Pro</FontFamily>
+            <FontFamily x:Key="FontAwesomeSolid">pack://application:,,,/Amuse;component/Fonts/Solid-900.otf#Font Awesome 7 Pro Solid</FontFamily>
+            <FontFamily x:Key="FontAwesomeThin">pack://application:,,,/Amuse;component/Fonts/Thin-100.otf#Font Awesome 7 Pro Thin</FontFamily>
+            <FontFamily x:Key="FontAwesomeSharpLight">pack://application:,,,/Amuse;component/Fonts/Sharp-Light-300.otf#Font Awesome 7 Sharp Light</FontFamily>
+            <FontFamily x:Key="FontAwesomeSharpRegular">pack://application:,,,/Amuse;component/Fonts/Sharp-Regular-400.otf#Font Awesome 7 Sharp</FontFamily>
+            <FontFamily x:Key="FontAwesomeSharpSolid">pack://application:,,,/Amuse;component/Fonts/Sharp-Solid-900.otf#Font Awesome 7 Sharp Solid</FontFamily>
+            <FontFamily x:Key="FontAwesomeSharpThin">pack://application:,,,/Amuse;component/Fonts/Sharp-Thin-100.otf#Font Awesome 7 Sharp Thin</FontFamily>
+
+
+            <!--Amuse-->
+            <ObjectDataProvider x:Key="NormalizationType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="CoreCommon:Normalization"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="MediaType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="CoreCommon:MediaType"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="ExtractorType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="Common:ExtractorType"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="MemoryMode" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="Common:MemoryMode"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="EnvironmentType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="Common:EnvironmentType"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="ProcessType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="Common:ProcessType"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="ModelSourceType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="Common:ModelSourceType"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="AutomationType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="Common:AutomationType"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="CheckpointType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="Common:CheckpointType"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="ModelCategoryType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="Common:ModelCategoryType"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="ModelFolderType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="Common:ModelFolderType"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="McpTransportType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="Common:McpTransportType"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="PipelineType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="AmuseCommon:PipelineType"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="DataType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="AmuseCommon:DataType"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="SamplerType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="AmuseCommon:SamplerType"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="SchedulerType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="AmuseCommon:SchedulerType"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="LanguageType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="AmuseCommon:LanguageType"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="CacheType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="AmuseCommon:CacheType"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="LatentUpscale" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="AmuseCommon:LatentUpscale"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="DiffusionCacheType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="AmuseCommon:DiffusionCacheType"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="ControlNetType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="AmuseCommon:ControlNetType"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="AutoOption" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="AmuseCommon:AutoOption"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+            <ObjectDataProvider x:Key="BackgroundMode" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="AmuseCommon:BackgroundMode"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+
+
+            <!--Media Colours-->
+            <Color x:Key="MediaImageColor">#FF0D72BA</Color>
+            <Color x:Key="MediaVideoColor">#FF0D72BA</Color>
+            <Color x:Key="MediaAudioColor">#FF74B768</Color>
+            <Color x:Key="MediaTextColor">#FF74B768</Color>
+            <SolidColorBrush x:Key="MediaImageBrush" Color="{StaticResource MediaImageColor}"/>
+            <SolidColorBrush x:Key="MediaVideoBrush" Color="{StaticResource MediaVideoColor}"/>
+            <SolidColorBrush x:Key="MediaAudioBrush" Color="{StaticResource MediaAudioColor}"/>
+            <SolidColorBrush x:Key="MediaTextBrush" Color="{StaticResource MediaTextColor}"/>
+
+            <!--Media Glow-->
+            <RadialGradientBrush x:Key="MediaImageGlowBrush" Center="0,0" GradientOrigin="0,0" RadiusX="1.1" RadiusY="1.3">
+                <GradientStop Color="#200D72BA" Offset="0"/>
+                <GradientStop Color="#000D72BA" Offset="1"/>
+            </RadialGradientBrush>
+            <RadialGradientBrush x:Key="MediaVideoGlowBrush" Center="0,0" GradientOrigin="0,0" RadiusX="1.1" RadiusY="1.3">
+                <GradientStop Color="#200D72BA" Offset="0"/>
+                <GradientStop Color="#000D72BA" Offset="1"/>
+            </RadialGradientBrush>
+            <RadialGradientBrush x:Key="MediaAudioGlowBrush" Center="0,0" GradientOrigin="0,0" RadiusX="1.1" RadiusY="1.3">
+                <GradientStop Color="#2074B768" Offset="0"/>
+                <GradientStop Color="#0074B768" Offset="1"/>
+            </RadialGradientBrush>
+            <RadialGradientBrush x:Key="MediaTextGlowBrush" Center="0,0" GradientOrigin="0,0" RadiusX="1.1" RadiusY="1.3">
+                <GradientStop Color="#2074B768" Offset="0"/>
+                <GradientStop Color="#0074B768" Offset="1"/>
+            </RadialGradientBrush>
+
+            <!--Accent Border-->
+            <LinearGradientBrush x:Key="AccentBorderBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#4D0D72BA" Offset="0"/>
+                <GradientStop Color="#4D0D72BA" Offset="0.5"/>
+                <GradientStop Color="#4D74B768" Offset="0.5"/>
+                <GradientStop Color="#4D74B768" Offset="1"/>
+            </LinearGradientBrush>
+
+            <LinearGradientBrush x:Key="AccentBorderLightBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#2E0D72BA" Offset="0"/>
+                <GradientStop Color="#2E0D72BA" Offset="0.5"/>
+                <GradientStop Color="#2E74B768" Offset="0.5"/>
+                <GradientStop Color="#2E74B768" Offset="1"/>
+            </LinearGradientBrush>
+
+            <!--List Item Glow-->
+            <LinearGradientBrush x:Key="ListItemGlowBrush" StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Color="#110D72BA" Offset="0"/>
+                <GradientStop Color="#000D72BA" Offset="1"/>
+            </LinearGradientBrush>
+
+            <!--Status Tints-->
+            <SolidColorBrush x:Key="SuccessTintBrush" Color="#204CAF50"/>
+            <SolidColorBrush x:Key="SuccessTintBorderBrush" Color="#404CAF50"/>
+            <SolidColorBrush x:Key="WarningTintBrush" Color="#20FFC107"/>
+            <SolidColorBrush x:Key="WarningTintBorderBrush" Color="#50FFC107"/>
+            <SolidColorBrush x:Key="InfoTintBrush" Color="#202E90D7"/>
+            <SolidColorBrush x:Key="InfoTintBorderBrush" Color="#402E90D7"/>
+            <SolidColorBrush x:Key="DangerTintBrush" Color="#20FE2929"/>
+            <SolidColorBrush x:Key="DangerTintBorderBrush" Color="#40FE2929"/>
+
+            <!--Card-->
+            <Style x:Key="CardBorder" TargetType="{x:Type Border}">
+                <Setter Property="Background" Value="{StaticResource ContainerBackground}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource ContainerBorder}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+            </Style>
+
+            <!--Icon Tile-->
+            <Style x:Key="IconTileBorder" TargetType="{x:Type Border}">
+                <Setter Property="Width" Value="38"/>
+                <Setter Property="Height" Value="38"/>
+                <Setter Property="Opacity" Value=".15"/>
+            </Style>
+
+            <!--Chip-->
+            <Style x:Key="ChipBorder" TargetType="{x:Type Border}">
+                <Setter Property="Background" Value="{StaticResource ControlBrightDefaultBackground}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource ContainerBorder}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Padding" Value="10,3"/>
+                <Setter Property="Margin" Value="0,0,8,0"/>
+            </Style>
+
+            <!--Tag-->
+            <Style x:Key="TagBorder" TargetType="{x:Type Border}">
+                <Setter Property="Background" Value="{StaticResource ControlBrightDefaultBackground}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource ContainerBorder}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+
+            <Style x:Key="TagTextBlock" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+                <Setter Property="FontSize" Value="10"/>
+                <Setter Property="Margin" Value="6,0,6,1"/>
+                <Setter Property="Opacity" Value=".75"/>
+            </Style>
+
+            <!--Status Tag-->
+            <Style x:Key="StatusTagBorder" TargetType="{x:Type Border}">
+                <Setter Property="Padding" Value="9,3,10,3"/>
+                <Setter Property="HorizontalAlignment" Value="Left"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="BorderBrush" Value="{StaticResource ContainerBorder}"/>
+                <Setter Property="Background" Value="Transparent"/>
+            </Style>
+
+            <Style x:Key="StatusTagSuccessBorder" TargetType="{x:Type Border}" BasedOn="{StaticResource StatusTagBorder}">
+                <Setter Property="Background" Value="{StaticResource SuccessTintBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource SuccessTintBorderBrush}"/>
+            </Style>
+
+            <Style x:Key="StatusTagWarningBorder" TargetType="{x:Type Border}" BasedOn="{StaticResource StatusTagBorder}">
+                <Setter Property="Background" Value="{StaticResource WarningTintBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource WarningTintBorderBrush}"/>
+            </Style>
+
+            <Style x:Key="StatusTagInfoBorder" TargetType="{x:Type Border}" BasedOn="{StaticResource StatusTagBorder}">
+                <Setter Property="Background" Value="{StaticResource InfoTintBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource InfoTintBorderBrush}"/>
+            </Style>
+
+            <Style x:Key="StatusTagDangerBorder" TargetType="{x:Type Border}" BasedOn="{StaticResource StatusTagBorder}">
+                <Setter Property="Background" Value="{StaticResource DangerTintBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource DangerTintBorderBrush}"/>
+            </Style>
+
+            <!--Section Header-->
+            <Style x:Key="SectionHeaderTextBlock" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+                <Setter Property="FontSize" Value="16"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Opacity" Value=".9"/>
+                <Setter Property="Margin" Value="8,0,0,0"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+
+            <Style x:Key="SectionHeaderFontAwesome" TargetType="{x:Type CommonControls:FontAwesome}" BasedOn="{StaticResource {x:Type CommonControls:FontAwesome}}">
+                <Setter Property="Size" Value="15"/>
+                <Setter Property="IconStyle" Value="Regular"/>
+                <Setter Property="Color" Value="{StaticResource AccentColour2}"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+
+            <!--Tile Button-->
+            <Style x:Key="TileButton" TargetType="{x:Type Button}">
+                <Setter Property="Background" Value="{StaticResource ContainerBackground}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource ContainerBorder}"/>
+                <Setter Property="Foreground" Value="{StaticResource ButtonForeground}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
+                                <ContentPresenter Focusable="False" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" TargetName="border" Value="{StaticResource ControlMouseOverBackground}"/>
+                                    <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource ButtonBorderMouseOver}"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource ButtonBorderPressed}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!--Media Type-->
+            <Style x:Key="MediaTypeFontAwesome" TargetType="{x:Type CommonControls:FontAwesome}" BasedOn="{StaticResource {x:Type CommonControls:FontAwesome}}">
+                <Setter Property="Icon" Value="f1b2"/>
+                <Setter Property="IconStyle" Value="Regular"/>
+                <Setter Property="Color" Value="{StaticResource DefaultForeground}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Image">
+                        <Setter Property="Icon" Value="f03e"/>
+                        <Setter Property="Color" Value="{StaticResource MediaImageBrush}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Video">
+                        <Setter Property="Icon" Value="f008"/>
+                        <Setter Property="Color" Value="{StaticResource MediaVideoBrush}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Audio">
+                        <Setter Property="Icon" Value="f001"/>
+                        <Setter Property="Color" Value="{StaticResource MediaAudioBrush}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Text">
+                        <Setter Property="Icon" Value="f893"/>
+                        <Setter Property="Color" Value="{StaticResource MediaTextBrush}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="MediaTypeBorder" TargetType="{x:Type Border}" BasedOn="{StaticResource IconTileBorder}">
+                <Setter Property="Background" Value="{StaticResource DefaultForeground}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Image">
+                        <Setter Property="Background" Value="{StaticResource MediaImageBrush}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Video">
+                        <Setter Property="Background" Value="{StaticResource MediaVideoBrush}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Audio">
+                        <Setter Property="Background" Value="{StaticResource MediaAudioBrush}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Text">
+                        <Setter Property="Background" Value="{StaticResource MediaTextBrush}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="MediaTypeTextBlock" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+                <Setter Property="Text" Value="{Binding MediaType}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Image">
+                        <Setter Property="Text" Value="{CommonControls:Localize Image}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Video">
+                        <Setter Property="Text" Value="{CommonControls:Localize Video}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Audio">
+                        <Setter Property="Text" Value="{CommonControls:Localize Audio}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Text">
+                        <Setter Property="Text" Value="{CommonControls:Localize Text}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+
+            <!--History Item-->
+            <SolidColorBrush x:Key="HistoryThumbnailBrush" Color="#18000000"/>
+            <SolidColorBrush x:Key="HistoryOverlayBrush" Color="#A0000000"/>
+
+            <Style x:Key="HistoryListBoxItem" TargetType="{x:Type ListBoxItem}">
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="Margin" Value="2"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="BorderBrush" Value="{StaticResource AccentBorderBrush}"/>
+                <Setter Property="Background" Value="{StaticResource MediaImageGlowBrush}"/>
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                            <Border Name="Border" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                                <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Margin="{TemplateBinding Padding}" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Video">
+                        <Setter Property="Background" Value="{StaticResource MediaVideoGlowBrush}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Audio">
+                        <Setter Property="Background" Value="{StaticResource MediaAudioGlowBrush}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Text">
+                        <Setter Property="Background" Value="{StaticResource MediaTextGlowBrush}"/>
+                    </DataTrigger>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="{StaticResource ControlBrightDefaultBackground}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="HistoryPlaceholderFontAwesome" TargetType="{x:Type CommonControls:FontAwesome}" BasedOn="{StaticResource {x:Type CommonControls:FontAwesome}}">
+                <Setter Property="Visibility" Value="Collapsed"/>
+                <Setter Property="IconStyle" Value="SharpLight"/>
+                <Setter Property="Size" Value="42"/>
+                <Setter Property="Opacity" Value=".3"/>
+                <Setter Property="Color" Value="{StaticResource DefaultForeground}"/>
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Audio">
+                        <Setter Property="Icon" Value="f001"/>
+                        <Setter Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Text">
+                        <Setter Property="Icon" Value="f894"/>
+                        <Setter Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Source}" Value="TextConverse">
+                        <Setter Property="Icon" Value="e1e7"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="HistoryVideoBorder" TargetType="{x:Type Border}">
+                <Setter Property="Visibility" Value="Collapsed"/>
+                <Setter Property="Background" Value="{StaticResource HistoryOverlayBrush}"/>
+                <Setter Property="Width" Value="18"/>
+                <Setter Property="Height" Value="18"/>
+                <Setter Property="Margin" Value="3"/>
+                <Setter Property="HorizontalAlignment" Value="Left"/>
+                <Setter Property="VerticalAlignment" Value="Top"/>
+                <Setter Property="IsHitTestVisible" Value="False"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Video">
+                        <Setter Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="HistoryCaptionTextBlock" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+                <Setter Property="FontSize" Value="10"/>
+                <Setter Property="Opacity" Value=".6"/>
+                <Setter Property="TextAlignment" Value="Center"/>
+                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            </Style>
+
+            <!--History Thumbnail-->
+            <DataTemplate x:Key="HistoryThumbnailTemplate">
+                <Grid Background="{StaticResource HistoryThumbnailBrush}">
+                    <CommonControls:FontAwesome Style="{StaticResource HistoryPlaceholderFontAwesome}"/>
+                    <CommonControls:TransparentImageElement Stretch="Uniform" DecodePixelHeight="200" UriSource="{Binding ThumbPath, Converter={StaticResource StringToUriConverter}}"/>
+                    <Border Style="{StaticResource HistoryVideoBorder}">
+                        <CommonControls:FontAwesome Icon="f04b" IconStyle="SharpSolid" Size="8" Color="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </DataTemplate>
+
+            <!--History Caption-->
+            <DataTemplate x:Key="HistoryCaptionTemplate">
+                <StackPanel Margin="4,3,4,4">
+                    <TextBlock Text="{Binding Source, Converter={StaticResource EnumDisplayNameConverter}}" FontSize="11" TextAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <Grid>
+                        <TextBlock Style="{StaticResource HistoryCaptionTextBlock}" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Image|Video}">
+                            <Run Text="{Binding Width, Mode=OneWay}"/>
+                            <Run Text="×"/>
+                            <Run Text="{Binding Height, Mode=OneWay}"/>
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource HistoryCaptionTextBlock}" Text="{Binding Duration, FallbackValue=00:00:00, StringFormat={}{0:mm\\:ss\\.ff}}" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Audio}"/>
+                        <TextBlock Style="{StaticResource HistoryCaptionTextBlock}" Text="{Binding Model}" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Text}"/>
+                    </Grid>
+                </StackPanel>
+            </DataTemplate>
+
+
+            <!--History Information-->
+            <Style x:Key="HistoryTagBorder" TargetType="{x:Type Border}" BasedOn="{StaticResource TagBorder}">
+                <Setter Property="Margin" Value="0,0,4,4"/>
+                <Setter Property="Padding" Value="1,2"/>
+            </Style>
+
+            <Style x:Key="HistoryDurationBorder" TargetType="{x:Type Border}" BasedOn="{StaticResource HistoryTagBorder}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Duration}" Value="00:00:00">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="HistoryTagTextBlock" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TagTextBlock}">
+                <Setter Property="FontSize" Value="11"/>
+                <Setter Property="Opacity" Value=".85"/>
+            </Style>
+
+            <Style x:Key="HistorySectionTextBlock" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Opacity" Value=".85"/>
+                <Setter Property="Margin" Value="0,12,0,3"/>
+            </Style>
+
+            <Style x:Key="HistorySectionBorder" TargetType="{x:Type Border}">
+                <Setter Property="BorderBrush" Value="{StaticResource ContainerBorder}"/>
+                <Setter Property="BorderThickness" Value="0,1,0,0"/>
+                <Setter Property="Margin" Value="0,0,0,2"/>
+            </Style>
+
+            <Style x:Key="HistoryPromptBorder" TargetType="{x:Type Border}">
+                <Setter Property="Background" Value="{StaticResource TextBoxBackground}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource ContainerBorder}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Padding" Value="4,3"/>
+            </Style>
+
+            <Style x:Key="HistoryValueTextBox" TargetType="{x:Type TextBox}" BasedOn="{StaticResource TextBlockStyle}">
+                <Setter Property="Margin" Value="-2,0,0,0"/>
+            </Style>
+
+            <!--History Header-->
+            <DataTemplate x:Key="HistoryHeaderTemplate">
+                <DockPanel>
+                    <Grid DockPanel.Dock="Left" Width="38" Height="38" Margin="0,0,10,0" VerticalAlignment="Center">
+                        <Border Style="{StaticResource MediaTypeBorder}"/>
+                        <CommonControls:FontAwesome Style="{StaticResource MediaTypeFontAwesome}" IconStyle="SharpRegular" Size="17" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Source, Converter={StaticResource EnumDisplayNameConverter}}" FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                        <StackPanel Orientation="Horizontal" Opacity=".6" Margin="0,-1,0,0">
+                            <TextBlock Style="{StaticResource MediaTypeTextBlock}" FontSize="11"/>
+                            <TextBlock Text="{Binding Timestamp, StringFormat={} · {0:g}}" FontSize="11"/>
+                        </StackPanel>
+                    </StackPanel>
+                </DockPanel>
+            </DataTemplate>
+
+            <!--History Tags-->
+            <DataTemplate x:Key="HistoryTagsTemplate">
+                <WrapPanel>
+                    <Border Style="{StaticResource HistoryTagBorder}" Visibility="{Binding Width, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                        <TextBlock Style="{StaticResource HistoryTagTextBlock}">
+                            <Run Text="{Binding Width, Mode=OneWay}"/>
+                            <Run Text="×"/>
+                            <Run Text="{Binding Height, Mode=OneWay}"/>
+                        </TextBlock>
+                    </Border>
+                    <Border Style="{StaticResource HistoryTagBorder}" Visibility="{Binding FrameRate, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                        <TextBlock Style="{StaticResource HistoryTagTextBlock}">
+                            <Run Text="{Binding FrameRate, Mode=OneWay}"/>
+                            <Run Text="fps"/>
+                        </TextBlock>
+                    </Border>
+                    <Border Style="{StaticResource HistoryTagBorder}" Visibility="{Binding FrameCount, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                        <TextBlock Style="{StaticResource HistoryTagTextBlock}">
+                            <Run Text="{Binding FrameCount, Mode=OneWay}"/>
+                            <Run Text="{CommonControls:Localize Frames}"/>
+                        </TextBlock>
+                    </Border>
+                    <Border Style="{StaticResource HistoryDurationBorder}">
+                        <TextBlock Style="{StaticResource HistoryTagTextBlock}" Text="{Binding Duration, FallbackValue=00:00:00, StringFormat={}{0:mm\\:ss\\.ff}}"/>
+                    </Border>
+                    <Border Style="{StaticResource HistoryTagBorder}" Visibility="{Binding SampleRate, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                        <TextBlock Style="{StaticResource HistoryTagTextBlock}">
+                            <Run Text="{Binding SampleRate, Mode=OneWay}"/>
+                            <Run Text="hz"/>
+                        </TextBlock>
+                    </Border>
+                    <Border Style="{StaticResource HistoryTagBorder}" Visibility="{Binding Extension, Converter={StaticResource NullOrEmptyVisibilityConverter}}">
+                        <TextBlock Style="{StaticResource HistoryTagTextBlock}" Text="{Binding Extension, Converter={StaticResource StringCaseConverter}, ConverterParameter=Upper}"/>
+                    </Border>
+                </WrapPanel>
+            </DataTemplate>
+
+            <!--History Inputs-->
+            <DataTemplate x:Key="HistoryInputsTemplate">
+                <StackPanel Margin="0,4,0,0" Visibility="{Binding Inputs, Converter={StaticResource NullVisibilityConverter}, FallbackValue=Collapsed}">
+                    <TextBlock Text="{CommonControls:Localize Inputs}" Style="{StaticResource FieldTextBlockStyle}" />
+                    <ItemsControl ItemsSource="{Binding Inputs}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel>
+                                    <CommonControls:FontAwesome DockPanel.Dock="Left" Style="{StaticResource MediaTypeFontAwesome}" IconStyle="SharpRegular" Size="11" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                    <CommonControls:HyperlinkControl Label="{Binding Path, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding Path, Converter={StaticResource FullPathToFolderConverter}}" IsUnderlineEnabled="False" ToolTip="{Binding Path}" ToolTipService.InitialShowDelay="200" />
+                                </DockPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </DataTemplate>
+
+            <!--History Files-->
+            <DataTemplate x:Key="HistoryFilesTemplate">
+                <StackPanel Margin="0,10,0,0">
+                    <Border Style="{StaticResource HistorySectionBorder}"/>
+                    <UniformGrid Columns="2">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource MediaTypeTextBlock}" FontSize="11" FontStyle="Italic" Opacity=".7" Margin="0,3,3,1"/>
+                                <TextBlock Text="{CommonControls:Localize Path}" Style="{StaticResource FieldTextBlockStyle}"/>
+                            </StackPanel>
+                            <CommonControls:HyperlinkControl Label="{Binding MediaPath, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding MediaPath, Converter={StaticResource FullPathToFolderConverter}}" IsUnderlineEnabled="False" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize InfoPath}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <CommonControls:HyperlinkControl Label="{Binding FilePath, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding FilePath}" IsUnderlineEnabled="False" />
+                        </StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </DataTemplate>
+
+
+            <Style x:Key="ImageDropZoneStyle" TargetType="{x:Type Border}">
+                <Setter Property="AllowDrop" Value="False"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Self}}" Value="True" />
+                            <Condition Binding="{Binding IsDragDrop, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="True" />
+                            <Condition Binding="{Binding DragDropType, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="Image" />
+                        </MultiDataTrigger.Conditions>
+                        <MultiDataTrigger.Setters>
+                            <Setter Property="AllowDrop" Value="True"/>
+                            <Setter Property="Background" Value="#20000000"/>
+                            <Setter Property="BorderBrush" Value="{StaticResource AccentColour2}"/>
+                        </MultiDataTrigger.Setters>
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="VideoDropZoneStyle" TargetType="{x:Type Border}">
+                <Setter Property="AllowDrop" Value="False"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Self}}" Value="True" />
+                            <Condition Binding="{Binding IsDragDrop, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="True" />
+                            <Condition Binding="{Binding DragDropType, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="Video" />
+                        </MultiDataTrigger.Conditions>
+                        <MultiDataTrigger.Setters>
+                            <Setter Property="AllowDrop" Value="True"/>
+                            <Setter Property="BorderBrush" Value="{StaticResource AccentColour2}"/>
+                        </MultiDataTrigger.Setters>
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="AudioDropZoneStyle" TargetType="{x:Type Border}">
+                <Setter Property="AllowDrop" Value="False"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Self}}" Value="True" />
+                            <Condition Binding="{Binding IsDragDrop, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="True" />
+                            <Condition Binding="{Binding DragDropType, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="Audio" />
+                        </MultiDataTrigger.Conditions>
+                        <MultiDataTrigger.Setters>
+                            <Setter Property="AllowDrop" Value="True"/>
+                            <Setter Property="BorderBrush" Value="{StaticResource AccentColour2}"/>
+                        </MultiDataTrigger.Setters>
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+
+
+            <Style x:Key="TimelineDropButton" TargetType="{x:Type CommonControls:IconButton}">
+                <Setter Property="IconSize" Value="18"/>
+                <Setter Property="IconOpacity" Value=".8"/>
+                <Setter Property="IconMargin" Value="0,6,0,0"/>
+                <Setter Property="TextMargin" Value="0,-3,0,4"/>
+                <Setter Property="Orientation" Value="Vertical"/>
+                <Setter Property="IconColor" Value="{StaticResource DefaultForeground}"/>
+                <Setter Property="Foreground" Value="{StaticResource DefaultForeground}"/>
+                <Style.Triggers>
+                    <Trigger Property="AllowDrop" Value="True">
+                        <Setter Property="IconColor" Value="{StaticResource AccentColour2}"/>
+                        <Setter Property="Foreground" Value="{StaticResource AccentColour2}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="TimelineOptionButton" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
+                <Setter Property="ToolTipService.Placement" Value="Top"/>
+                <Setter Property="ToolTipService.InitialShowDelay" Value="200"/>
+                <Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
+            </Style>
+
+
+            <Style x:Key="TextDropZoneStyle" TargetType="{x:Type Border}">
+                <Setter Property="AllowDrop" Value="False"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Self}}" Value="True" />
+                            <Condition Binding="{Binding IsDragDrop, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="True" />
+                            <Condition Binding="{Binding DragDropType, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="Text" />
+                        </MultiDataTrigger.Conditions>
+                        <MultiDataTrigger.Setters>
+                            <Setter Property="AllowDrop" Value="True"/>
+                            <Setter Property="BorderBrush" Value="{StaticResource AccentColour2}"/>
+                        </MultiDataTrigger.Setters>
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="ConversationDropZoneStyle" TargetType="{x:Type Border}">
+                <Setter Property="AllowDrop" Value="False"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Self}}" Value="True" />
+                            <Condition Binding="{Binding IsDragDrop, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="True" />
+                            <Condition Binding="{Binding DragDropType, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="Conversation" />
+                        </MultiDataTrigger.Conditions>
+                        <MultiDataTrigger.Setters>
+                            <Setter Property="AllowDrop" Value="True"/>
+                            <Setter Property="BorderBrush" Value="{StaticResource AccentColour2}"/>
+                        </MultiDataTrigger.Setters>
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+
+
+            <Style TargetType="{x:Type Controls:ContextControl}">
+                <Setter Property="AllowDrop" Value="False"/>
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Self}}" Value="True" />
+                            <Condition Binding="{Binding TextMaxCount, RelativeSource={RelativeSource Self}, Converter={StaticResource GreaterThanToBooleanConverter}, ConverterParameter=0}" Value="True" />
+                            <Condition Binding="{Binding IsDragDrop, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="True" />
+                            <Condition Binding="{Binding DragDropType, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="Text" />
+                        </MultiDataTrigger.Conditions>
+                        <MultiDataTrigger.Setters>
+                            <Setter Property="AllowDrop" Value="True"/>
+                        </MultiDataTrigger.Setters>
+                    </MultiDataTrigger>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Self}}" Value="True" />
+                            <Condition Binding="{Binding ImageMaxCount, RelativeSource={RelativeSource Self}, Converter={StaticResource GreaterThanToBooleanConverter}, ConverterParameter=0}" Value="True" />
+                            <Condition Binding="{Binding IsDragDrop, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="True" />
+                            <Condition Binding="{Binding DragDropType, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="Image" />
+                        </MultiDataTrigger.Conditions>
+                        <MultiDataTrigger.Setters>
+                            <Setter Property="AllowDrop" Value="True"/>
+                        </MultiDataTrigger.Setters>
+                    </MultiDataTrigger>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Self}}" Value="True" />
+                            <Condition Binding="{Binding AudioMaxCount, RelativeSource={RelativeSource Self}, Converter={StaticResource GreaterThanToBooleanConverter}, ConverterParameter=0}" Value="True" />
+                            <Condition Binding="{Binding IsDragDrop, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="True" />
+                            <Condition Binding="{Binding DragDropType, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="Audio" />
+                        </MultiDataTrigger.Conditions>
+                        <MultiDataTrigger.Setters>
+                            <Setter Property="AllowDrop" Value="True"/>
+                        </MultiDataTrigger.Setters>
+                    </MultiDataTrigger>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Self}}" Value="True" />
+                            <Condition Binding="{Binding VideoMaxCount, RelativeSource={RelativeSource Self}, Converter={StaticResource GreaterThanToBooleanConverter}, ConverterParameter=0}" Value="True" />
+                            <Condition Binding="{Binding IsDragDrop, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="True" />
+                            <Condition Binding="{Binding DragDropType, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="Video" />
+                        </MultiDataTrigger.Conditions>
+                        <MultiDataTrigger.Setters>
+                            <Setter Property="AllowDrop" Value="True"/>
+                        </MultiDataTrigger.Setters>
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+
+
+            <Style TargetType="{x:Type Controls:MediaReferenceControl}">
+                <Setter Property="AllowDrop" Value="False"/>
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Self}}" Value="True" />
+                            <Condition Binding="{Binding ImageMaxCount, RelativeSource={RelativeSource Self}, Converter={StaticResource GreaterThanToBooleanConverter}, ConverterParameter=0}" Value="True" />
+                            <Condition Binding="{Binding IsDragDrop, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="True" />
+                            <Condition Binding="{Binding DragDropType, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="Image" />
+                        </MultiDataTrigger.Conditions>
+                        <MultiDataTrigger.Setters>
+                            <Setter Property="AllowDrop" Value="True"/>
+                        </MultiDataTrigger.Setters>
+                    </MultiDataTrigger>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Self}}" Value="True" />
+                            <Condition Binding="{Binding VideoMaxCount, RelativeSource={RelativeSource Self}, Converter={StaticResource GreaterThanToBooleanConverter}, ConverterParameter=0}" Value="True" />
+                            <Condition Binding="{Binding IsDragDrop, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="True" />
+                            <Condition Binding="{Binding DragDropType, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="Video" />
+                        </MultiDataTrigger.Conditions>
+                        <MultiDataTrigger.Setters>
+                            <Setter Property="AllowDrop" Value="True"/>
+                        </MultiDataTrigger.Setters>
+                    </MultiDataTrigger>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsEnabled, RelativeSource={RelativeSource Self}}" Value="True" />
+                            <Condition Binding="{Binding AudioMaxCount, RelativeSource={RelativeSource Self}, Converter={StaticResource GreaterThanToBooleanConverter}, ConverterParameter=0}" Value="True" />
+                            <Condition Binding="{Binding IsDragDrop, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="True" />
+                            <Condition Binding="{Binding DragDropType, RelativeSource={RelativeSource AncestorType=CommonControls:ViewControl}}" Value="Audio" />
+                        </MultiDataTrigger.Conditions>
+                        <MultiDataTrigger.Setters>
+                            <Setter Property="AllowDrop" Value="True"/>
+                        </MultiDataTrigger.Setters>
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+
+
+            <Style x:Key="ToggleButtonBasic" TargetType="{x:Type ToggleButton}">
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
+                <Setter Property="Background" Value="{StaticResource ComboBoxBackground}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource ComboBoxBorder}"/>
+                <Setter Property="Foreground" Value="{StaticResource ButtonForeground}"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Padding" Value="1"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                            <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" SnapsToDevicePixels="true">
+                                <ContentPresenter x:Name="contentPresenter" Opacity="0.7" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="Button.IsDefaulted" Value="true">
+                                    <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource ButtonBorderDefault}"/>
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource ButtonBorderMouseOver}"/>
+                                    <Setter Property="ContentPresenter.Opacity" TargetName="contentPresenter" Value="1"/>
+                                </Trigger>
+
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter Property="Opacity" Value="0.3" />
+                                    <Setter Property="BorderBrush" TargetName="border" Value="{StaticResource ButtonBorderDisabled}"/>
+                                    <Setter Property="TextElement.Foreground" TargetName="contentPresenter" Value="{StaticResource ButtonForegroundDisabled}"/>
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="false">
+                                    <Setter Property="ContentPresenter.Opacity" TargetName="contentPresenter" Value="1"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="ModelStatusFontAwesome" TargetType="{x:Type CommonControls:FontAwesome}" BasedOn="{StaticResource {x:Type CommonControls:FontAwesome}}">
+                <Setter Property="Icon" Value="f00c"/>
+                <Setter Property="Color" Value="{StaticResource IconMutedColour}"/>
+                <Setter Property="ToolTip" Value="{CommonControls:Localize ToolTip_ModelStatus_NotInstalled}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="Installed">
+                        <Setter Property="Icon" Value="f00c"/>
+                        <Setter Property="Color" Value="{StaticResource SuccessColour}"/>
+                        <Setter Property="ToolTip" Value="{CommonControls:Localize ToolTip_ModelStatus_Installed}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="Unknown">
+                        <Setter Property="Icon" Value="21"/>
+                        <Setter Property="Color" Value="{StaticResource WarningColour}"/>
+                        <Setter Property="ToolTip" Value="{CommonControls:Localize ToolTip_ModelStatus_Unknown}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="DownloadQueue">
+                        <Setter Property="Icon" Value="f0ed"/>
+                        <Setter Property="Color" Value="{StaticResource WarningColour}"/>
+                        <Setter Property="ToolTip" Value="{CommonControls:Localize ToolTip_ModelStatus_DownloadQueue}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="Downloading">
+                        <Setter Property="Icon" Value="f0ed"/>
+                        <Setter Property="Color" Value="{StaticResource InfoColour}"/>
+                        <Setter Property="ToolTip" Value="{CommonControls:Localize ToolTip_ModelStatus_Downloading}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="DownloadFailed">
+                        <Setter Property="Icon" Value="f0ed"/>
+                        <Setter Property="Color" Value="{StaticResource DangerColour}"/>
+                        <Setter Property="ToolTip" Value="{CommonControls:Localize ToolTip_ModelStatus_DownloadFailed}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="CheckpointStatusFontAwesome" TargetType="{x:Type CommonControls:FontAwesome}" BasedOn="{StaticResource {x:Type CommonControls:FontAwesome}}">
+                <Setter Property="Icon" Value="f00c"/>
+                <Setter Property="Opacity" Value=".6"/>
+                <Setter Property="Color" Value="{StaticResource IconMutedColour}"/>
+                <Setter Property="ToolTip" Value="{CommonControls:Localize ToolTip_ModelStatus_NotInstalled}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsInstalled}" Value="True">
+                        <Setter Property="Color" Value="{StaticResource SuccessColour}"/>
+                        <Setter Property="ToolTip" Value="{CommonControls:Localize ToolTip_ModelStatus_Installed}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="ModelStatusTextBlock" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+                <Setter Property="Foreground" Value="{StaticResource DefaultForeground}"/>
+                <Setter Property="ToolTip" Value="{CommonControls:Localize ToolTip_ModelStatus_NotInstalled}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}"  Value="Installed">
+                        <Setter Property="Foreground" Value="{StaticResource SuccessColour}"/>
+                        <Setter Property="ToolTip" Value="{CommonControls:Localize ToolTip_ModelStatus_Installed}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="Unknown">
+                        <Setter Property="Foreground" Value="{StaticResource WarningColour}"/>
+                        <Setter Property="ToolTip" Value="{CommonControls:Localize ToolTip_ModelStatus_Unknown}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="DownloadQueue">
+                        <Setter Property="Foreground" Value="{StaticResource WarningColour}"/>
+                        <Setter Property="ToolTip" Value="{CommonControls:Localize ToolTip_ModelStatus_DownloadQueue}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="Downloading">
+                        <Setter Property="Foreground" Value="{StaticResource InfoColour}"/>
+                        <Setter Property="ToolTip" Value="{CommonControls:Localize ToolTip_ModelStatus_Downloading}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="DownloadFailed">
+                        <Setter Property="Foreground" Value="{StaticResource DangerColour}"/>
+                        <Setter Property="ToolTip" Value="{CommonControls:Localize ToolTip_ModelStatus_DownloadFailed}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="ModelStatusBorder" TargetType="{x:Type Border}">
+                <Setter Property="Background" Value="{StaticResource DefaultForeground}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource DefaultBackgroundColor}"/>
+                <Setter Property="ToolTip" Value="{CommonControls:Localize ToolTip_ModelStatus_NotInstalled}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}"  Value="Installed">
+                        <Setter Property="Background" Value="{StaticResource SuccessColour}"/>
+                        <Setter Property="BorderBrush" Value="{StaticResource SuccessColour}"/>
+                        <Setter Property="ToolTip" Value="{CommonControls:Localize ToolTip_ModelStatus_Installed}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="Unknown">
+                        <Setter Property="Background" Value="{StaticResource WarningColour}"/>
+                        <Setter Property="BorderBrush" Value="{StaticResource WarningColour}"/>
+                        <Setter Property="ToolTip" Value="{CommonControls:Localize ToolTip_ModelStatus_Unknown}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="DownloadQueue">
+                        <Setter Property="Background" Value="{StaticResource WarningColour}"/>
+                        <Setter Property="BorderBrush" Value="{StaticResource WarningColour}"/>
+                        <Setter Property="ToolTip" Value="{CommonControls:Localize ToolTip_ModelStatus_DownloadQueue}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="Downloading">
+                        <Setter Property="Background" Value="{StaticResource InfoColour}"/>
+                        <Setter Property="BorderBrush" Value="{StaticResource InfoColour}"/>
+                        <Setter Property="ToolTip" Value="{CommonControls:Localize ToolTip_ModelStatus_Downloading}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="DownloadFailed">
+                        <Setter Property="Background" Value="{StaticResource DangerColour}"/>
+                        <Setter Property="BorderBrush" Value="{StaticResource DangerColour}"/>
+                        <Setter Property="ToolTip" Value="{CommonControls:Localize ToolTip_ModelStatus_DownloadFailed}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <!--Dialog Section-->
+            <Style x:Key="WizardSection" TargetType="{x:Type Border}">
+                <Setter Property="Background" Value="{StaticResource ContainerGlassBackground}"/>
+                <Setter Property="Margin" Value="0,2"/>
+                <Setter Property="Padding" Value="8,6"/>
+            </Style>
+
+            <!--Dialog Section Header-->
+            <Style x:Key="WizardSectionHeader" TargetType="{x:Type StackPanel}">
+                <Setter Property="DockPanel.Dock" Value="Left"/>
+                <Setter Property="Width" Value="180"/>
+                <Setter Property="Margin" Value="0,2,10,0"/>
+            </Style>
+
+            <Style x:Key="TransparentListBoxItem" TargetType="ListBoxItem">
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="Margin" Value="0"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ListBoxItem">
+                            <Border x:Name="Bd" Background="Transparent" BorderThickness="0" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="Transparent"/>
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="Transparent"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.6"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+
+            <Style x:Key="MenuIconButton" TargetType="{x:Type CommonControls:IconButton}" BasedOn="{StaticResource {x:Type CommonControls:IconButton}}">
+                <Setter Property="Orientation" Value="Horizontal"/>
+                <Setter Property="Placement" Value="Bottom"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="IconSize" Value="17"/>
+                <Setter Property="IconStyle" Value="SharpLight"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="TextOpacity" Value=".8"/>
+                <Setter Property="TextMargin" Value="1,-3,0,0"/>
+                <Setter Property="IconColor" Value="{StaticResource AccentColour2}"/>
+            </Style>
+
+
+            <Style x:Key="SubmenuIconButton" TargetType="{x:Type CommonControls:IconButton}" BasedOn="{StaticResource {x:Type CommonControls:IconButton}}">
+                <Setter Property="Height" Value="60"/>
+                <Setter Property="Width" Value="120"/>
+                <Setter Property="LineHeight" Value="14"/>
+                <Setter Property="Orientation" Value="Vertical"/>
+                <Setter Property="Placement" Value="Right"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="TextOpacity" Value=".8"/>
+                <Setter Property="IconSize" Value="20"/>
+                <Setter Property="IconStyle" Value="SharpLight"/>
+                <Setter Property="IconColor" Value="{StaticResource AccentColour2}"/>
+            </Style>
+
+
+            <DataTemplate x:Key="ComboBoxDataDiffusionTemplateModel">
+                <StackPanel>
+                    <DockPanel>
+                        <!--Installed | Downloading-->
+                        <CommonControls:FontAwesome DockPanel.Dock="Right" Size="10" Width="15" IconStyle="Solid" Opacity=".6"  ToolTipService.InitialShowDelay="200" Style="{StaticResource ModelStatusFontAwesome}" Tag="{Binding Status}" />
+
+                        <TextBlock Text="{Binding Name}" />
+                    </DockPanel>
+
+                    <DockPanel Margin="0,-1,0,1">
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding Pipeline, Converter={StaticResource EnumShortNameConverter}}" FontSize="10" Opacity=".7" />
+                        <TextBlock Text="{Binding Backend, Converter={StaticResource EnumDisplayNameConverter}}" FontSize="10"  Opacity=".7" />
+                    </DockPanel>
+                </StackPanel>
+            </DataTemplate>
+
+
+            <DataTemplate x:Key="ComboBoxDataTemplateModel">
+                <DockPanel>
+                    <!--Installed | Downloading-->
+                    <CommonControls:FontAwesome DockPanel.Dock="Right" Size="10" Width="15" IconStyle="Solid" Opacity=".6"  ToolTipService.InitialShowDelay="200" Style="{StaticResource ModelStatusFontAwesome}" Tag="{Binding Status}" />
+
+                    <TextBlock Text="{Binding Name}" />
+                </DockPanel>
+            </DataTemplate>
+
+
+            <DataTemplate x:Key="ComboBoxDataUpscaleTemplateModel">
+                <StackPanel>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource ComboBoxDataTemplateModel}" />
+                    <TextBlock Text="{Binding Backend, Converter={StaticResource EnumDisplayNameConverter}}" FontSize="10" Opacity=".7" Margin="0,-1,0,1" />
+                </StackPanel>
+            </DataTemplate>
+
+
+            <DataTemplate DataType="{x:Type Common:DiffusionHistory}">
+                <StackPanel Margin="10,0,10,0">
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryHeaderTemplate}"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryTagsTemplate}" Margin="0,8,0,0"/>
+
+                    <!--Models-->
+                    <StackPanel>
+                        <TextBlock Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}" />
+                        <TextBox Text="{Binding Model}" Style="{StaticResource HistoryValueTextBox}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,4,0,0" Visibility="{Binding LoraModels, Converter={StaticResource NullVisibilityConverter}, Mode=OneWay}">
+                        <TextBlock Text="{CommonControls:Localize LoraModel}" Style="{StaticResource FieldTextBlockStyle}" />
+                        <ItemsControl ItemsSource="{Binding LoraModels, Mode=OneWay}" Margin="0,1,0,-4" Focusable="False">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel IsItemsHost="True" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource HistoryTagBorder}">
+                                        <TextBlock Style="{StaticResource HistoryTagTextBlock}" Text="{Binding ., Mode=OneWay}" />
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                    <StackPanel Margin="0,4,0,0" Visibility="{Binding ControlNetModel, Converter={StaticResource NullOrEmptyVisibilityConverter}}">
+                        <TextBlock Text="{CommonControls:Localize ControlNetModel}" Style="{StaticResource FieldTextBlockStyle}" />
+                        <TextBox Text="{Binding ControlNetModel}" Style="{StaticResource HistoryValueTextBox}" />
+                    </StackPanel>
+
+                    <!--Inputs-->
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryInputsTemplate}"/>
+
+                    <!--Prompts-->
+                    <StackPanel Margin="0,4,0,0" Visibility="{Binding Options.Prompt, Converter={StaticResource NullOrEmptyVisibilityConverter}, FallbackValue=Collapsed}">
+                        <TextBlock Text="{CommonControls:Localize Prompt}" Style="{StaticResource FieldTextBlockStyle}" />
+                        <Border Style="{StaticResource HistoryPromptBorder}">
+                            <TextBox Text="{Binding Options.Prompt}" Style="{StaticResource TextBlockStyle}" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxHeight="200"/>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel Visibility="{Binding Source, Converter={StaticResource InverseEnumToVisibilityConverter}, ConverterParameter=TextConverse}">
+                        <StackPanel Margin="0,4,0,0" Visibility="{Binding Options.Conversation[0].Content, Converter={StaticResource NullOrEmptyVisibilityConverter}, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Prompt}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <Border Style="{StaticResource HistoryPromptBorder}">
+                                <TextBox Text="{Binding Options.Conversation[0].Content, Mode=OneWay}" Style="{StaticResource TextBlockStyle}" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxHeight="200"/>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Margin="0,4,0,0" Visibility="{Binding Options.NegativePrompt, Converter={StaticResource NullOrEmptyVisibilityConverter}, FallbackValue=Collapsed}">
+                        <TextBlock Text="{CommonControls:Localize NegativePrompt}" Style="{StaticResource FieldTextBlockStyle}" />
+                        <Border Style="{StaticResource HistoryPromptBorder}">
+                            <TextBox Text="{Binding Options.NegativePrompt}" Style="{StaticResource TextBlockStyle}" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxHeight="200"/>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel Margin="0,4,0,0" Visibility="{Binding Options.Prompt2, Converter={StaticResource NullOrEmptyVisibilityConverter}, FallbackValue=Collapsed}">
+                        <Grid>
+                            <TextBlock Text="{CommonControls:Localize Prompt2}" Style="{StaticResource FieldTextBlockStyle}" Visibility="{Binding MediaType, Converter={StaticResource InverseEnumToVisibilityConverter}, ConverterParameter=Audio}" />
+                            <TextBlock Text="{CommonControls:Localize Lyrics}" Style="{StaticResource FieldTextBlockStyle}" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Audio}" />
+                        </Grid>
+                        <Border Style="{StaticResource HistoryPromptBorder}">
+                            <TextBox Text="{Binding Options.Prompt2}" Style="{StaticResource TextBlockStyle}" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxHeight="200"/>
+                        </Border>
+                    </StackPanel>
+
+                    <!--Text Settings-->
+                    <UniformGrid Columns="3" Margin="0,4,0,0" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Text}">
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize Seed}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBox Text="{Binding Options.Seed}" Style="{StaticResource HistoryValueTextBox}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Length, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                            <TextBlock Text="{CommonControls:Localize Length}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Length}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.MaxLength, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize MaxLength}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.MaxLength}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.Temperature, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Temperature}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Temperature}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.TopK, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize TopK}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.TopK}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.TopP, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize TopP}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.TopP}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.MinP, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize MinP}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.MinP}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.PresencePenalty, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize PresencePenalty}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.PresencePenalty}" />
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <!--Settings-->
+                    <UniformGrid Columns="3" Margin="0,4,0,0">
+                        <StackPanel Visibility="{Binding MediaType, Converter={StaticResource InverseEnumToVisibilityConverter}, ConverterParameter=Text}">
+                            <TextBlock Text="{CommonControls:Localize Seed}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBox Text="{Binding Options.Seed}" Style="{StaticResource HistoryValueTextBox}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.Steps, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Steps}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Steps}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.GuidanceScale, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Guidance}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.GuidanceScale}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.SamplerOptions, Converter={StaticResource NullVisibilityConverter}, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Sampler}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.SamplerOptions.Sampler, Converter={StaticResource EnumDisplayNameConverter}}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.SamplerOptions, Converter={StaticResource NullVisibilityConverter}, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Scheduler}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.SamplerOptions.Scheduler, Converter={StaticResource EnumDisplayNameConverter}}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.SamplerOptions.FlowShift, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize FlowShift}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.SamplerOptions.FlowShift}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.Strength, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Strength}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Strength}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.ClipSkip, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize ClipSkip}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.ClipSkip}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding LoraModels, Converter={StaticResource NullVisibilityConverter}}">
+                            <TextBlock Text="{CommonControls:Localize LoraStrength}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <ItemsControl ItemsSource="{Binding Options.LoraOptions}" Focusable="False">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel IsItemsHost="True" Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Strength, Mode=OneWay}" Margin="0,0,8,0" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding ControlNetModel, Converter={StaticResource NullOrEmptyVisibilityConverter}}">
+                            <TextBlock Text="{CommonControls:Localize ControlNetStrength}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.ControlNetStrength}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.Language, Converter={StaticResource InverseEnumToVisibilityConverter}, ConverterParameter=None, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Language}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Language, Converter={StaticResource EnumDisplayNameConverter}}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.Task, Converter={StaticResource NullOrEmptyVisibilityConverter}, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Task}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Task}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.Bpm, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize BPM}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Bpm}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.Keyscale, Converter={StaticResource NullOrEmptyVisibilityConverter}, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Keyscale}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Keyscale}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.Speed, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Speed}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Speed, StringFormat={}{0}x}" />
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <!--Extract Settings-->
+                    <StackPanel Visibility="{Binding ExtractModel, Converter={StaticResource NullVisibilityConverter}}">
+                        <TextBlock Text="{CommonControls:Localize ExtractSettings}" Style="{StaticResource HistorySectionTextBlock}" />
+                        <Border Style="{StaticResource HistorySectionBorder}"/>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBox Text="{Binding ExtractModel}" Style="{StaticResource HistoryValueTextBox}" />
+                        </StackPanel>
+                        <UniformGrid Columns="3" Visibility="{Binding ExtractOptions.TileSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize Tiled}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding ExtractOptions.IsTileEnabled}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize TileSize}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding ExtractOptions.TileSize, StringFormat={}{0} px}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize TileOverlap}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding ExtractOptions.TileOverlap, StringFormat={}{0} px}" />
+                            </StackPanel>
+                        </UniformGrid>
+                        <UniformGrid Columns="3" Visibility="{Binding ExtractorType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Background}">
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize BackgroundMode}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding ExtractOptions.Mode, Converter={StaticResource EnumDisplayNameConverter}}" />
+                            </StackPanel>
+                        </UniformGrid>
+                        <UniformGrid Columns="3" Visibility="{Binding ExtractorType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Pose}">
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize Detections}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding ExtractOptions.Detections}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize JointConfidence}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding ExtractOptions.JointConfidence, StringFormat={}{0:N2}}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize JointRadius}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding ExtractOptions.JointRadius, StringFormat={}{0:N2}}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize BodyConfidence}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding ExtractOptions.BodyConfidence, StringFormat={}{0:N2}}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize BoneRadius}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding ExtractOptions.BoneRadius, StringFormat={}{0:N2} px}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize BoneThickness}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding ExtractOptions.BoneThickness, StringFormat={}{0:N2} px}" />
+                            </StackPanel>
+                        </UniformGrid>
+                    </StackPanel>
+
+                    <!--Upscale Settings-->
+                    <StackPanel Visibility="{Binding UpscaleModel, Converter={StaticResource NullVisibilityConverter}}">
+                        <TextBlock Text="{CommonControls:Localize UpscaleSettings}" Style="{StaticResource HistorySectionTextBlock}" />
+                        <Border Style="{StaticResource HistorySectionBorder}"/>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBox Text="{Binding UpscaleModel}" Style="{StaticResource HistoryValueTextBox}" />
+                        </StackPanel>
+
+                        <!--Image Upscaler-->
+                        <UniformGrid Columns="3" Visibility="{Binding UpscaleOptions.TileSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize Tiled}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding UpscaleOptions.IsTileEnabled}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize TileSize}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding UpscaleOptions.TileSize, StringFormat={}{0} px}" />
+                            </StackPanel>
+                        </UniformGrid>
+
+                        <!--Video Upscaler-->
+                        <UniformGrid Columns="3" Visibility="{Binding UpscaleOptions.TileSize, Converter={StaticResource LessOrEqualThanToVisibilityConverter}, ConverterParameter=0}">
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize Seed}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding UpscaleOptions.Seed}" />
+                            </StackPanel>
+                            <StackPanel Visibility="{Binding UpscaleOptions.TemporalChunkSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                                <TextBlock Text="{CommonControls:Localize UpscaleTemporalChunkSize}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding UpscaleOptions.TemporalChunkSize}" />
+                            </StackPanel>
+                            <StackPanel Visibility="{Binding UpscaleOptions.WindowSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                                <TextBlock Text="{CommonControls:Localize UpscaleWindowSize}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding UpscaleOptions.WindowSize}" />
+                            </StackPanel>
+                        </UniformGrid>
+                    </StackPanel>
+
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryFilesTemplate}"/>
+                </StackPanel>
+            </DataTemplate>
+
+
+            <DataTemplate DataType="{x:Type Common:ExtractHistory}">
+                <StackPanel Margin="10,0,10,0">
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryHeaderTemplate}"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryTagsTemplate}" Margin="0,8,0,0"/>
+                    <StackPanel>
+                        <TextBlock Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}" />
+                        <TextBox Text="{Binding Model}" Style="{StaticResource HistoryValueTextBox}" />
+                    </StackPanel>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryInputsTemplate}"/>
+
+                    <!--Extract Options-->
+                    <TextBlock Text="{CommonControls:Localize ExtractOptions}" Style="{StaticResource HistorySectionTextBlock}" />
+                    <Border Style="{StaticResource HistorySectionBorder}"/>
+                    <UniformGrid Columns="3" Visibility="{Binding Options.TileSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize Tiled}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.IsTileEnabled}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize TileSize}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.TileSize, StringFormat={}{0} px}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize TileOverlap}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.TileOverlap, StringFormat={}{0} px}" />
+                        </StackPanel>
+                    </UniformGrid>
+                    <UniformGrid Columns="3" Visibility="{Binding ExtractorType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Background}">
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize BackgroundMode}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Mode, Converter={StaticResource EnumDisplayNameConverter}}" />
+                        </StackPanel>
+                    </UniformGrid>
+                    <UniformGrid Columns="3" Visibility="{Binding ExtractorType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Pose}">
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize Detections}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Detections}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize JointConfidence}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.JointConfidence, StringFormat={}{0:N2}}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize JointRadius}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.JointRadius, StringFormat={}{0:N2}}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize BodyConfidence}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.BodyConfidence, StringFormat={}{0:N2}}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize BoneRadius}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.BoneRadius, StringFormat={}{0:N2} px}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize BoneThickness}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.BoneThickness, StringFormat={}{0:N2} px}" />
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryFilesTemplate}"/>
+                </StackPanel>
+            </DataTemplate>
+
+
+            <DataTemplate DataType="{x:Type Common:UpscaleHistory}">
+                <StackPanel Margin="10,0,10,0">
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryHeaderTemplate}"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryTagsTemplate}" Margin="0,8,0,0"/>
+                    <StackPanel>
+                        <TextBlock Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}" />
+                        <TextBox Text="{Binding Model}" Style="{StaticResource HistoryValueTextBox}" />
+                    </StackPanel>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryInputsTemplate}"/>
+                    <UniformGrid Columns="3" Margin="0,4,0,0">
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize OriginalSize}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock>
+                                <Run Text="{Binding OriginalWidth, Mode=OneWay}" />
+                                <Run Text="×" />
+                                <Run Text="{Binding OriginalHeight, Mode=OneWay}" />
+                            </TextBlock>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize ScaleFactor}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding ScaleFactor, StringFormat={}{0}x}" />
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <!--Upscale Options-->
+                    <TextBlock Text="{CommonControls:Localize UpscaleOptions}" Style="{StaticResource HistorySectionTextBlock}" />
+                    <Border Style="{StaticResource HistorySectionBorder}"/>
+
+                    <!--Image Upscaler-->
+                    <UniformGrid Columns="3" Visibility="{Binding Options.TileSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize Tiled}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.IsTileEnabled}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize TileSize}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.TileSize, StringFormat={}{0} px}" />
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <!--Video Upscaler-->
+                    <UniformGrid Columns="3" Visibility="{Binding Options.TileSize, Converter={StaticResource LessOrEqualThanToVisibilityConverter}, ConverterParameter=0}">
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize Seed}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Seed}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.TemporalChunkSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                            <TextBlock Text="{CommonControls:Localize UpscaleTemporalChunkSize}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.TemporalChunkSize}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.WindowSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                            <TextBlock Text="{CommonControls:Localize UpscaleWindowSize}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.WindowSize}" />
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryFilesTemplate}"/>
+                </StackPanel>
+            </DataTemplate>
+
+
+            <DataTemplate DataType="{x:Type Common:InterpolateHistory}">
+                <StackPanel Margin="10,0,10,0">
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryHeaderTemplate}"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryTagsTemplate}" Margin="0,8,0,0"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryInputsTemplate}"/>
+                    <UniformGrid Columns="3">
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize Original}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock>
+                                <Run Text="{Binding OriginalFrameRate, Mode=OneWay}" />
+                                <Run Text="fps" />
+                            </TextBlock>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize Multiplier}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Multiplier, StringFormat={}{0}x}" />
+                        </StackPanel>
+                    </UniformGrid>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryFilesTemplate}"/>
+                </StackPanel>
+            </DataTemplate>
+
+
+            <DataTemplate DataType="{x:Type Common:AudioHistory}">
+                <StackPanel Margin="10,0,10,0">
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryHeaderTemplate}"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryTagsTemplate}" Margin="0,8,0,0"/>
+                    <StackPanel Visibility="{Binding Model, Converter={StaticResource NullOrEmptyVisibilityConverter}}">
+                        <TextBlock Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}" />
+                        <TextBox Text="{Binding Model}" Style="{StaticResource HistoryValueTextBox}" />
+                    </StackPanel>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryFilesTemplate}"/>
+                </StackPanel>
+            </DataTemplate>
+
+
+            <DataTemplate DataType="{x:Type Common:TextHistory}">
+                <StackPanel Margin="10,0,10,0">
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryHeaderTemplate}"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryTagsTemplate}" Margin="0,8,0,0"/>
+                    <StackPanel Visibility="{Binding Model, Converter={StaticResource NullOrEmptyVisibilityConverter}}">
+                        <TextBlock Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}" />
+                        <TextBox Text="{Binding Model}" Style="{StaticResource HistoryValueTextBox}" />
+                    </StackPanel>
+                    <UniformGrid Columns="3" Margin="0,4,0,0">
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize Length}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding InputLength}" />
+                        </StackPanel>
+                    </UniformGrid>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryFilesTemplate}"/>
+                </StackPanel>
+            </DataTemplate>
+
+
+            <DataTemplate DataType="{x:Type Common:ComposeHistory}">
+                <StackPanel Margin="10,0,10,0">
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryHeaderTemplate}"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryTagsTemplate}" Margin="0,8,0,0"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryFilesTemplate}"/>
+                </StackPanel>
+            </DataTemplate>
+
+
+            <DataTemplate DataType="{x:Type Common:RecentHistory}">
+                <StackPanel Margin="10,0,10,0">
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryHeaderTemplate}"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryTagsTemplate}" Margin="0,8,0,0"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryFilesTemplate}"/>
+                </StackPanel>
+            </DataTemplate>
+
+
+            <Style x:Key="SettingsListBoxItem" TargetType="{x:Type ListBoxItem}">
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Margin" Value="0"/>
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="BorderBrush" Value="{StaticResource AccentBorderLightBrush}" />
+                <Setter Property="Background" Value="{StaticResource ListItemGlowBrush}" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"></Setter>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                            <Border Name="Border" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
+                                <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Margin="{TemplateBinding Padding}" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger  Property="IsSelected" Value="True" >
+                        <Setter Property="Background" Value="{StaticResource ControlMouseOverBackground}" />
+                        <Setter Property="BorderBrush" Value="{StaticResource AccentColour2}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+
+            <Style x:Key="ModelListBoxItem" TargetType="{x:Type ListBoxItem}">
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Margin" Value="2"/>
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="BorderBrush" Value="{StaticResource AccentBorderLightBrush}" />
+                <Setter Property="Background" Value="{StaticResource ListItemGlowBrush}" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"></Setter>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                            <Border Name="Border" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
+                                <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Margin="{TemplateBinding Padding}" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger  Property="IsSelected" Value="True" >
+                        <Setter Property="Background" Value="{StaticResource ControlMouseOverBackground}" />
+                        <Setter Property="BorderBrush" Value="{StaticResource AccentColour2}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="GeneratedAudioNotFound" xml:space="preserve">
+    <value>生成された音声結果が見つかりません。</value>
+  </data>
+  <data name="GeneratedImageNotFound" xml:space="preserve">
+    <value>生成された画像結果が見つかりません。</value>
+  </data>
+  <data name="GeneratedVideoNotFound" xml:space="preserve">
+    <value>生成された動画結果が見つかりません。</value>
+  </data>
+  <data name="PipelineClosedUnexpectedly" xml:space="preserve">
+    <value>パイプラインが予期せず終了しました</value>
+  </data>
+  <data name="ExecuteAutomationTitle" xml:space="preserve">
+    <value>自動化に失敗しました</value>
+  </data>
+  <data name="ExecutePipelineTitle" xml:space="preserve">
+    <value>生成に失敗しました</value>
+  </data>
+  <data name="ImportComponentFailed" xml:space="preserve">
+    <value>コンポーネントファイルのインポートに失敗しました。</value>
+  </data>
+  <data name="ImportEnvironmentFailed" xml:space="preserve">
+    <value>環境ファイルのインポートに失敗しました。</value>
+  </data>
+  <data name="ImportErrorTitle" xml:space="preserve">
+    <value>インポートエラー</value>
+  </data>
+  <data name="ImportModelFailed" xml:space="preserve">
+    <value>モデルファイルのインポートに失敗しました。</value>
+  </data>
+  <data name="LoadPipelineTitle" xml:space="preserve">
+    <value>モデルの読み込みに失敗しました</value>
+  </data>
+  <data name="ParseErrorDocument" xml:space="preserve">
+    <value>ドキュメントの解析に失敗しました。</value>
+  </data>
+  <data name="ParseErrorTitle" xml:space="preserve">
+    <value>解析エラー</value>
+  </data>
+  <data name="UnexpectedError" xml:space="preserve">
+    <value>予期しないエラーが発生しました</value>
+  </data>
+  <data name="UnexpectedErrorTitle" xml:space="preserve">
+    <value>予期しないエラー</value>
+  </data>
+  <data name="UnloadPipelineTitle" xml:space="preserve">
+    <value>モデルのアンロードに失敗しました</value>
+  </data>
+  <data name="ExtractedImageNotFound" xml:space="preserve">
+    <value>抽出された画像結果が見つかりません。</value>
+  </data>
+  <data name="ExtractModelNotLoaded" xml:space="preserve">
+    <value>抽出モデルが読み込まれていません。</value>
+  </data>
+  <data name="ExtractBackendNotSupported" xml:space="preserve">
+    <value>{0} バックエンドは抽出に対応していません。</value>
+  </data>
+  <data name="UpscaledImageNotFound" xml:space="preserve">
+    <value>アップスケールされた画像結果が見つかりません。</value>
+  </data>
+  <data name="UpscaledVideoNotFound" xml:space="preserve">
+    <value>アップスケールされた動画結果が見つかりません。</value>
+  </data>
+  <data name="UpscaleModelNotLoaded" xml:space="preserve">
+    <value>アップスケールモデルが読み込まれていません。</value>
+  </data>
+  <data name="UpscaleVideoOnly" xml:space="preserve">
+    <value>{0} は動画のみアップスケールできます。</value>
+  </data>
+  <data name="UpscaleBackendNotSupported" xml:space="preserve">
+    <value>{0} バックエンドはアップスケールに対応していません。</value>
+  </data>
+  <data name="UpscaleFailedTitle" xml:space="preserve">
+    <value>アップスケール失敗</value>
+  </data>
+  <data name="UpscaleFailedResultKept" xml:space="preserve">
+    <value>アップスケールに失敗しました。結果はアップスケールせずに保存されました。</value>
+  </data>
+  <data name="UpscaleCheckpointFormat" xml:space="preserve">
+    <value>{1} バックエンドのチェックポイントは {0} ファイルである必要があります</value>
+  </data>
+  <data name="ValidationNameEmpty" xml:space="preserve">
+    <value>名前は空にできません</value>
+  </data>
+  <data name="ValidationModelNameExists" xml:space="preserve">
+    <value>「{0}」という名前のモデルは既に存在します</value>
+  </data>
+  <data name="ValidationGreaterThanZero" xml:space="preserve">
+    <value>{0} は0より大きい値にしてください</value>
+  </data>
+  <data name="ValidationZeroOrGreater" xml:space="preserve">
+    <value>{0} は0以上にしてください</value>
+  </data>
+  <data name="ValidationPipelineEmpty" xml:space="preserve">
+    <value>パイプラインは空にできません</value>
+  </data>
+  <data name="ValidationMinimum" xml:space="preserve">
+    <value>{0} は {1} 以上にしてください</value>
+  </data>
+  <data name="ValidationResolutionsEmpty" xml:space="preserve">
+    <value>解像度は空にできません</value>
+  </data>
+  <data name="ValidationDefaultResolutionNotSet" xml:space="preserve">
+    <value>デフォルトの解像度が設定されていません</value>
+  </data>
+  <data name="ValidationProcessTypesEmpty" xml:space="preserve">
+    <value>対応機能は空にできません</value>
+  </data>
+  <data name="ValidationMainFileEmpty" xml:space="preserve">
+    <value>メインファイルは空にできません</value>
+  </data>
+  <data name="ValidationTypeEmpty" xml:space="preserve">
+    <value>タイプは空にできません</value>
+  </data>
+  <data name="ValidationModelNameEmpty" xml:space="preserve">
+    <value>モデル名は空にできません</value>
+  </data>
+  <data name="ValidationModelFileNameEmpty" xml:space="preserve">
+    <value>モデルファイル名は空にできません</value>
+  </data>
+  <data name="ValidationModelFolderNameEmpty" xml:space="preserve">
+    <value>モデルフォルダー名は空にできません</value>
+  </data>
+  <data name="ValidationModelFileNotFound" xml:space="preserve">
+    <value>モデルファイルが見つかりません</value>
+  </data>
+  <data name="ValidationRequirementsEmpty" xml:space="preserve">
+    <value>要件は空にできません</value>
+  </data>
+  <data name="ValidationEnvironmentEmpty" xml:space="preserve">
+    <value>環境は空にできません</value>
+  </data>
+  <data name="ValidationEnvironmentInvalidCharacters" xml:space="preserve">
+    <value>環境名に使用できるのは、英数字、「.」、「_」、「-」のみです</value>
+  </data>
+  <data name="ValidationEnvironmentExists" xml:space="preserve">
+    <value>「{0}」という名前の環境は既に存在します</value>
+  </data>
+  <data name="ValidationDeviceEmpty" xml:space="preserve">
+    <value>デバイスは空にできません</value>
+  </data>
+  <data name="UpdateDownloadFailed" xml:space="preserve">
+    <value>更新ファイルのダウンロードに失敗しました。
+問題が解決しない場合は、しばらくしてからもう一度お試しください。</value>
+  </data>
+  <data name="CheckpointNoDownloadFiles" xml:space="preserve">
+    <value>ダウンロードするファイルがありません</value>
+  </data>
+  <data name="CheckpointDownloadFileNotFound" xml:space="preserve">
+    <value>ダウンロードファイルが見つかりません</value>
+  </data>
+  <data name="CheckpointLocalFolderNotFound" xml:space="preserve">
+    <value>ローカルフォルダーが見つかりません</value>
+  </data>
+  <data name="CheckpointLocalFileNotFound" xml:space="preserve">
+    <value>ローカルファイルが見つかりません</value>
+  </data>
+  <data name="CheckpointComponentNotSelected" xml:space="preserve">
+    <value>コンポーネントが選択されていません</value>
+  </data>
+  <data name="CheckpointResolveOnlineFile" xml:space="preserve">
+    <value>チェックポイントのオンラインファイル「{0}」を解決できませんでした</value>
+  </data>
+  <data name="CheckpointResolveComponent" xml:space="preserve">
+    <value>チェックポイントのコンポーネント「{0}」を解決できませんでした</value>
+  </data>
+  <data name="ValidationQuantTypeExists" xml:space="preserve">
+    <value>各品質には異なるタイプを指定してください</value>
+  </data>
+  <data name="ValidationQuantTypeEmpty" xml:space="preserve">
+    <value>品質を選択してください</value>
+  </data>
+  <data name="ValidationCheckpointEmpty" xml:space="preserve">
+    <value>モデルにチェックポイントファイルがありません</value>
+  </data>
+  <data name="ValidationSearchFolderEmpty" xml:space="preserve">
+    <value>検索フォルダーは空にできません</value>
+  </data>
+  <data name="ValidationSearchFolderInsideModels" xml:space="preserve">
+    <value>検索フォルダーはモデルディレクトリ内に指定できません</value>
+  </data>
+  <data name="ValidationModelFolderNotFound" xml:space="preserve">
+    <value>モデルフォルダーが見つかりません</value>
+  </data>
+  <data name="MissingInputTitle" xml:space="preserve">
+    <value>入力が不足しています</value>
+  </data>
+  <data name="SourceAudioRequired" xml:space="preserve">
+    <value>先にソース音声を読み込むか録音してください。</value>
+  </data>
+  <data name="AudioRangeRequired" xml:space="preserve">
+    <value>先に再生成するソース音声の範囲を選択してください。</value>
+  </data>
+  <data name="VoiceReferenceRequired" xml:space="preserve">
+    <value>先に参照ボイスを読み込むか録音してください。</value>
+  </data>
+  <data name="ReferenceTextRequired" xml:space="preserve">
+    <value>このモデルには参照ボイスの文字起こしが必要です。話されている内容を入力してください。</value>
+  </data>
+  <data name="ValidationDownloadLinkEmpty" xml:space="preserve">
+    <value>ダウンロードリンクは空にできません</value>
+  </data>
+  <data name="ValidationDownloadLinkInvalid" xml:space="preserve">
+    <value>ダウンロードリンクは {0} で終わるファイルへの直接リンクである必要があります</value>
+  </data>
+  <data name="ValidationKeyEmpty" xml:space="preserve">
+    <value>キーは空にできません</value>
+  </data>
+  <data name="ValidationKeyExists" xml:space="preserve">
+    <value>キー「{0}」のコンポーネントは既に存在します</value>
+  </data>
+  <data name="ValidationModelFileType" xml:space="preserve">
+    <value>モデルファイルは {0} で終わる必要があります</value>
+  </data>
+  <data name="MoveFolderErrorTitle" xml:space="preserve">
+    <value>フォルダーの移動に失敗しました</value>
+  </data>
+  <data name="MoveFolderInsideSource" xml:space="preserve">
+    <value>新しい場所を現在のフォルダーまたはその中にすることはできません</value>
+  </data>
+  <data name="MoveFolderNotEmpty" xml:space="preserve">
+    <value>「{0}」には既にファイルがあります。別の場所を選択してください</value>
+  </data>
+  <data name="ValidationLessOrEqual" xml:space="preserve">
+    <value>{0} は {1} 以下である必要があります</value>
+  </data>
+  <data name="ValidationLessThan" xml:space="preserve">
+    <value>{0} は {1} より小さい必要があります</value>
+  </data>
+  <data name="ValidationBetween" xml:space="preserve">
+    <value>{0} は {1} から {2} の間である必要があります</value>
+  </data>
+  <data name="ValidationSearchFolderContainsModels" xml:space="preserve">
+    <value>検索フォルダーにAmuseのモデルフォルダーを含めることはできません</value>
+  </data>
+  <data name="ValidationSearchFolderNotFound" xml:space="preserve">
+    <value>検索フォルダー「{0}」が見つかりません</value>
+  </data>
+  <data name="MoveFolderNoSpace" xml:space="preserve">
+    <value>新しいドライブの空き容量が不足しています。{0:N1} GB 必要です</value>
+  </data>
+  <data name="McpServerErrorTitle" xml:space="preserve">
+    <value>MCPサーバーエラー</value>
+  </data>
+  <data name="McpRequiresNode" xml:space="preserve">
+    <value>このサーバーの実行には Node.js が必要です。nodejs.org からインストールして Amuse を再起動してください。</value>
+  </data>
+  <data name="McpRequiresUv" xml:space="preserve">
+    <value>このサーバーの実行には uv が必要です。docs.astral.sh/uv からインストールして Amuse を再起動してください。</value>
+  </data>
+  <data name="McpCommandNotFound" xml:space="preserve">
+    <value>コマンド「{0}」が見つかりません。</value>
+  </data>
+  <data name="McpUrlInvalid" xml:space="preserve">
+    <value>「{0}」は有効な http または https のURLではありません。</value>
+  </data>
+  <data name="ValidationMcpNameEmpty" xml:space="preserve">
+    <value>サーバー名は空にできません</value>
+  </data>
+  <data name="ValidationMcpNameExists" xml:space="preserve">
+    <value>この名前のサーバーは既に存在します</value>
+  </data>
+  <data name="ValidationMcpCommandEmpty" xml:space="preserve">
+    <value>コマンドは空にできません</value>
+  </data>
+  <data name="ValidationMcpUrlInvalid" xml:space="preserve">
+    <value>URLは有効な http または https のアドレスである必要があります</value>
+  </data>
+  <data name="ValidationMcpToolsEmpty" xml:space="preserve">
+    <value>少なくとも1つのツールを含める必要があります</value>
+  </data>
+  <data name="ValidationMcpImportEmpty" xml:space="preserve">
+    <value>設定にサーバーが見つかりません</value>
+  </data>
+  <data name="ValidationMcpIconInvalid" xml:space="preserve">
+    <value>アイコンは f1e6 のような Font Awesome のコードである必要があります</value>
+  </data>
+  <data name="PresetSaveTitle" xml:space="preserve">
+    <value>プリセットの保存に失敗しました</value>
+  </data>
+  <data name="PresetDeleteTitle" xml:space="preserve">
+    <value>プリセットの削除に失敗しました</value>
+  </data>
+  <data name="PresetResetTitle" xml:space="preserve">
+    <value>前回の設定のリセットに失敗しました</value>
+  </data>
+  <data name="HistoryRestoreTitle" xml:space="preserve">
+    <value>履歴の復元に失敗しました</value>
+  </data>
+  <data name="PromptStudioTitle" xml:space="preserve">
+    <value>プロンプトスタジオ</value>
+  </data>
+  <data name="PromptEnhanceTitle" xml:space="preserve">
+    <value>プロンプトの強化</value>
+  </data>
+  <data name="PromptEnhanceEmpty" xml:space="preserve">
+    <value>言語モデルがプロンプトを生成しませんでした。もう一度試すか、別のモデルを使用してください。</value>
+  </data>
+  <data name="PromptLayoutTitle" xml:space="preserve">
+    <value>レイアウトの作成</value>
+  </data>
+  <data name="PromptLayoutEmpty" xml:space="preserve">
+    <value>言語モデルがレイアウトを生成しませんでした。もう一度試すか、より大きなモデルを使用してください。</value>
+  </data>
+  <data name="DownloadTokenRequired" xml:space="preserve">
+    <value>このモデルにはアクセストークンが必要です。設定の「アクセストークン」にサイトのトークンを追加してから、再試行してください。</value>
+  </data>
+  <data name="DownloadAccessDenied" xml:space="preserve">
+    <value>このモデルへのアクセスが拒否されました。モデルのページでライセンスに同意するかアクセスを申請し、設定のアクセストークンを確認してから、再試行してください。</value>
+  </data>
+  <data name="DownloadNotFound" xml:space="preserve">
+    <value>モデルファイルがサーバー上に見つかりませんでした。移動または削除された可能性があります。</value>
+  </data>
+  <data name="DownloadRateLimited" xml:space="preserve">
+    <value>サーバーが現在ダウンロードを制限しています。数分待ってから再試行してください。設定でアクセストークンを追加すると、制限が緩和される場合があります。</value>
+  </data>
+  <data name="DownloadServerError" xml:space="preserve">
+    <value>ダウンロードサーバーで問題が発生しています。しばらくしてから再試行してください。</value>
+  </data>
+  <data name="DownloadDiskFull" xml:space="preserve">
+    <value>このモデルをダウンロードするためのディスク容量が不足しています。モデルフォルダーがあるドライブの空き容量を増やしてから、再試行してください。</value>
+  </data>
+  <data name="DownloadConnectionFailed" xml:space="preserve">
+    <value>ダウンロードサーバーへの接続に失敗しました。インターネット接続を確認してから再試行してください。ダウンロードは中断した位置から再開されます。</value>
+  </data>
+  <data name="MediaPlayerMissingTitle" xml:space="preserve">
+    <value>再生できません</value>
+  </data>
+  <data name="MediaPlayerMissing" xml:space="preserve">
+    <value>Amuse の動画と音声の再生には Windows Media Player を使用しますが、この PC にはインストールされていません。その他の機能は動作し、結果も引き続き保存されます。
+
+メディアを再生するには、Windows の設定の「オプション機能」から Windows Media Player Legacy をインストールし (Windows の N エディションでは Media Feature Pack)、Amuse を再起動してください。
+
+今すぐ「オプション機能」を開きますか？</value>
+  </data>
+  <data name="SegmentObjectTitle" xml:space="preserve">
+    <value>オブジェクト選択</value>
+  </data>
+  <data name="SegmentModelNotInstalled" xml:space="preserve">
+    <value>MobileSAM モデルがインストールされていません。オブジェクトを選択するには、モデルからダウンロードしてください。</value>
+  </data>
+</root>

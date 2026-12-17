@@ -1,0 +1,216 @@
+﻿<CommonControls:DialogControl x:Class="Amuse.App.Dialogs.LanguageModelDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Amuse.App.Dialogs"
+        xmlns:CommonControls="clr-namespace:TensorStack.WPF.Controls;assembly=TensorStack.WPF"
+        xmlns:Controls="clr-namespace:Amuse.App.Controls"
+        mc:Ignorable="d"
+        MinWidth="1000"
+        MaxWidth="1000"
+        MaxHeight="900"
+        Title="{CommonControls:Localize Title_LanguageModel}"
+        Icon="/Images/Icon.ico"
+        Style="{StaticResource {x:Type CommonControls:DialogControl}}">
+    <CommonControls:DialogControl.Resources>
+
+        <!--Option Field-->
+        <Style x:Key="OptionField" TargetType="{x:Type StackPanel}">
+            <Setter Property="Margin" Value="0,0,4,4"/>
+        </Style>
+
+    </CommonControls:DialogControl.Resources>
+    <DockPanel DataContext="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:LanguageModelDialog}}}" Margin="15, 15, 15, 10">
+
+        <!--Save/Cancel/Errors-->
+        <DockPanel DockPanel.Dock="Bottom" MinHeight="30" Margin="0,15,0,0">
+            <UniformGrid DockPanel.Dock="Right" Columns="2" Height="30" VerticalAlignment="Bottom">
+                <Button Content="{CommonControls:Localize Save}" Command="{Binding SaveCommand}" Width="100" IsDefault="True"/>
+                <Button Content="{CommonControls:Localize Cancel}" Command="{Binding CancelCommand}"/>
+            </UniformGrid>
+            <ItemsControl ItemsSource="{Binding Errors}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" Foreground="IndianRed" TextWrapping="Wrap" FontSize="11"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </DockPanel>
+
+        <!--Main Content-->
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="0,0,4,0">
+
+                <!--Model-->
+                <Border Style="{StaticResource WizardSection}">
+                    <DockPanel>
+                        <StackPanel Style="{StaticResource WizardSectionHeader}">
+                            <TextBlock Text="{CommonControls:Localize Model}" FontWeight="SemiBold" FontSize="13"/>
+                            <TextBlock Text="{CommonControls:Localize EditModelDescription}" FontSize="11" Opacity=".7" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Top">
+                            <UniformGrid Columns="2">
+                                <StackPanel Margin="0,0,2,0">
+                                    <TextBlock Text="{CommonControls:Localize ModelName}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <TextBox Text="{Binding LanguageModel.Name, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                                <StackPanel Margin="2,0,0,0">
+                                    <TextBlock Text="{CommonControls:Localize RepositoryLink}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <TextBox Text="{Binding LanguageModel.Link, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                            </UniformGrid>
+                            <UniformGrid Columns="4" Margin="0,4,0,0">
+                                <StackPanel Margin="0,0,4,0">
+                                    <TextBlock Text="{CommonControls:Localize ModelParametersB}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <TextBox Text="{Binding LanguageModel.ModelParams, UpdateSourceTrigger=PropertyChanged}"/>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,4,0">
+                                    <TextBlock Text="{CommonControls:Localize ModelSizeGB}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <TextBox Text="{Binding LanguageModel.ModelSize, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                            </UniformGrid>
+                            <TextBlock Margin="0,4,0,0" FontSize="11" Opacity=".7">
+                                <Run Text="{CommonControls:Localize Pipeline, Append=:}"/>
+                                <Run Text="{Binding LanguageModel.Pipeline, Converter={StaticResource EnumDisplayNameConverter}, Mode=OneWay}" FontWeight="SemiBold"/>
+                                <Run Text="   "/>
+                                <Run Text="{CommonControls:Localize Backend, Append=:}"/>
+                                <Run Text="{Binding LanguageModel.Backend, Converter={StaticResource EnumDisplayNameConverter}, Mode=OneWay}" FontWeight="SemiBold"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <!--Options-->
+                <Border Style="{StaticResource WizardSection}">
+                    <DockPanel>
+                        <StackPanel Style="{StaticResource WizardSectionHeader}">
+                            <TextBlock Text="{CommonControls:Localize Options}" FontWeight="SemiBold" FontSize="13"/>
+                            <TextBlock Text="{CommonControls:Localize ModelOptionsDescription}" FontSize="11" Opacity=".7" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Top">
+                            <UniformGrid Columns="6">
+                                <StackPanel Style="{StaticResource OptionField}">
+                                    <TextBlock Text="{CommonControls:Localize MaxLength}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <TextBox Text="{Binding LanguageModel.DefaultOptions.MaxLength, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                                <StackPanel Style="{StaticResource OptionField}">
+                                    <TextBlock Text="{CommonControls:Localize TopK}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <TextBox Text="{Binding LanguageModel.DefaultOptions.TopK, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                                <StackPanel Style="{StaticResource OptionField}">
+                                    <TextBlock Text="{CommonControls:Localize TopP}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <CommonControls:FloatBox FloatValue="{Binding LanguageModel.DefaultOptions.TopP, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                                <StackPanel Style="{StaticResource OptionField}">
+                                    <TextBlock Text="{CommonControls:Localize TypicalP}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <CommonControls:FloatBox FloatValue="{Binding LanguageModel.DefaultOptions.TypicalP, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                                <StackPanel Style="{StaticResource OptionField}">
+                                    <TextBlock Text="{CommonControls:Localize MinP}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <CommonControls:FloatBox FloatValue="{Binding LanguageModel.DefaultOptions.MinP, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                                <StackPanel Style="{StaticResource OptionField}">
+                                    <TextBlock Text="{CommonControls:Localize Temperature}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <CommonControls:FloatBox FloatValue="{Binding LanguageModel.DefaultOptions.Temperature, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                                <StackPanel Style="{StaticResource OptionField}">
+                                    <TextBlock Text="{CommonControls:Localize RepetitionPenalty}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <CommonControls:FloatBox FloatValue="{Binding LanguageModel.DefaultOptions.RepetitionPenalty, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                                <StackPanel Style="{StaticResource OptionField}">
+                                    <TextBlock Text="{CommonControls:Localize PresencePenalty}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <CommonControls:FloatBox FloatValue="{Binding LanguageModel.DefaultOptions.PresencePenalty, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                                <StackPanel Style="{StaticResource OptionField}">
+                                    <CheckBox Content="{CommonControls:Localize SamplingEnabled}" IsChecked="{Binding LanguageModel.DefaultOptions.IsSamplingEnabled}" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </UniformGrid>
+
+                            <!--Tasks-->
+                            <DockPanel Margin="0,2,0,0" Visibility="{Binding LanguageModel.DefaultOptions.Tasks, Converter={StaticResource NullOrEmptyVisibilityConverter}}">
+                                <StackPanel DockPanel.Dock="Left" Width="150" Margin="0,0,4,0">
+                                    <TextBlock Text="{CommonControls:Localize Task}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <TextBox Text="{Binding LanguageModel.DefaultOptions.Task, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="{CommonControls:Localize Tasks}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <TextBox Text="{Binding LanguageModel.DefaultOptions.Tasks, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource StringArrayCommaConverter}}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <!--Functions-->
+                <Border Style="{StaticResource WizardSection}">
+                    <DockPanel>
+                        <StackPanel Style="{StaticResource WizardSectionHeader}">
+                            <TextBlock Text="{CommonControls:Localize SupportedFunctions}" FontWeight="SemiBold" FontSize="13"/>
+                            <TextBlock Text="{CommonControls:Localize FunctionsDescription}" FontSize="11" Opacity=".7" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Top">
+                            <TextBlock Text="{CommonControls:Localize SupportedFunctions}" Style="{StaticResource FieldTextBlockStyle}"/>
+                            <UniformGrid Columns="4" Margin="0,0,0,6">
+                                <CheckBox x:Name="CheckBoxTextToText" Content="{CommonControls:Localize Function_TextToText}" Margin="0,2"/>
+                                <CheckBox x:Name="CheckBoxImageToText" Content="{CommonControls:Localize Function_ImageToText}" Margin="0,2"/>
+                            </UniformGrid>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{CommonControls:Localize ViewFilter}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                <TextBlock Text="{CommonControls:Localize TagOptional}" Style="{StaticResource FieldTextBlockStyle}" FontSize="9" Margin="4,0,0,2" VerticalAlignment="Bottom"/>
+                            </StackPanel>
+                            <UniformGrid Columns="4">
+                                <CheckBox x:Name="CheckBoxViewImageToText" Content="{CommonControls:Localize Menu_ImageToText}" Margin="0,2"/>
+                                <CheckBox x:Name="CheckBoxViewTextInstruct" Content="{CommonControls:Localize Menu_TextInstruct}" Margin="0,2"/>
+                                <CheckBox x:Name="CheckBoxViewTextConverse" Content="{CommonControls:Localize Menu_TextConverse}" Margin="0,2"/>
+                            </UniformGrid>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <!--Quality-->
+                <Border Style="{StaticResource WizardSection}">
+                    <DockPanel>
+                        <StackPanel Style="{StaticResource WizardSectionHeader}">
+                            <TextBlock Text="{CommonControls:Localize Quants}" FontWeight="SemiBold" FontSize="13"/>
+                            <TextBlock Text="{CommonControls:Localize QualityDescription}" FontSize="11" Opacity=".7" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <DockPanel>
+                                <UniformGrid DockPanel.Dock="Right" Rows="1" VerticalAlignment="Bottom" Margin="4,0,0,0">
+                                    <Button Content="{CommonControls:Localize Add}" Command="{Binding AddCheckpointCommand}" Width="80" Margin="0,0,2,0"/>
+                                    <Button Content="{CommonControls:Localize Remove}" Command="{Binding RemoveCheckpointCommand}" Width="80" Margin="2,0,0,0"/>
+                                </UniformGrid>
+                                <UniformGrid Columns="3">
+                                    <StackPanel Margin="0,0,2,0">
+                                        <TextBlock Text="{CommonControls:Localize Quant}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                        <ComboBox ItemsSource="{Binding LanguageModel.Checkpoints}" SelectedItem="{Binding CheckpointModel}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding Type, Converter={StaticResource EnumDisplayNameConverter}}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Margin="2,0,2,0">
+                                        <TextBlock Text="{CommonControls:Localize Type}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                        <ComboBox ItemsSource="{Binding CheckpointTypes}" SelectedItem="{Binding CheckpointModel.Type}" Style="{StaticResource EnumComboBox}"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="2,0,0,0">
+                                        <TextBlock Text="{CommonControls:Localize MemorySize}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                        <DockPanel>
+                                            <CommonControls:AddOnButton DockPanel.Dock="Right" Icon="f1ec" IconSize="11" IconColor="{StaticResource DefaultForeground}" Width="23" ToolTip="{CommonControls:Localize ToolTip_MemoryEstimate}" ToolTipService.InitialShowDelay="200" Command="{Binding EstimateMemoryCommand}"/>
+                                            <TextBox Text="{Binding CheckpointModel.MemorySize, UpdateSourceTrigger=PropertyChanged}" />
+                                        </DockPanel>
+                                    </StackPanel>
+                                </UniformGrid>
+                            </DockPanel>
+                            <Controls:LanguageCheckpointControl Settings="{Binding Settings}" Checkpoint="{Binding CheckpointModel}" Backend="{Binding LanguageModel.Backend}" Margin="0,10,0,0" MinHeight="120"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</CommonControls:DialogControl>

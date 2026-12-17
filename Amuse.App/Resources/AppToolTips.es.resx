@@ -1,0 +1,636 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ToolTip_GenerateStop" xml:space="preserve">
+    <value>Detiene la generación de inmediato cerrando el proceso del backend.</value>
+  </data>
+  <data name="ToolTip_ModelStatus_Available" xml:space="preserve">
+    <value>Disponible para descargar</value>
+  </data>
+  <data name="ToolTip_ModelStatus_DownloadFailed" xml:space="preserve">
+    <value>Error al descargar el modelo</value>
+  </data>
+  <data name="ToolTip_ModelStatus_Downloading" xml:space="preserve">
+    <value>Descargando modelo</value>
+  </data>
+  <data name="ToolTip_ModelStatus_DownloadQueue" xml:space="preserve">
+    <value>Descarga del modelo en cola</value>
+  </data>
+  <data name="ToolTip_ModelStatus_Installed" xml:space="preserve">
+    <value>Modelo instalado</value>
+  </data>
+  <data name="ToolTip_ModelStatus_NotInstalled" xml:space="preserve">
+    <value>Modelo no instalado</value>
+  </data>
+  <data name="ToolTip_ModelStatus_Unknown" xml:space="preserve">
+    <value>El modelo necesita una actualización</value>
+  </data>
+  <data name="ToolTip_Text_Branch" xml:space="preserve">
+    <value>Ramificar conversación</value>
+  </data>
+  <data name="ToolTip_Text_Rewind" xml:space="preserve">
+    <value>Deshacer el último mensaje</value>
+  </data>
+  <data name="ToolTip_Text_SaveResponseFile" xml:space="preserve">
+    <value>Guardar respuesta en un archivo</value>
+  </data>
+  <data name="ToolTip_Text_CopyResponseHtml" xml:space="preserve">
+    <value>Copiar respuesta en HTML</value>
+  </data>
+  <data name="ToolTip_Text_CopyResponseText" xml:space="preserve">
+    <value>Copiar texto de la respuesta</value>
+  </data>
+  <data name="ToolTip_Text_Clear" xml:space="preserve">
+    <value>Limpiar texto</value>
+  </data>
+  <data name="ToolTip_Lora_AddTrigger" xml:space="preserve">
+    <value>Agregar palabra de activación de LoRA</value>
+  </data>
+  <data name="ToolTip_Paint_Live" xml:space="preserve">
+    <value>Generación en vivo</value>
+  </data>
+  <data name="ToolTip_Paint_Cancel" xml:space="preserve">
+    <value>Cancelar generación</value>
+  </data>
+  <data name="ToolTip_Paint_RoundBrush" xml:space="preserve">
+    <value>Pincel redondo</value>
+  </data>
+  <data name="ToolTip_Paint_SquareBrush" xml:space="preserve">
+    <value>Pincel cuadrado</value>
+  </data>
+  <data name="ToolTip_Paint_Highlighter" xml:space="preserve">
+    <value>Resaltador</value>
+  </data>
+  <data name="ToolTip_Paint_Eraser" xml:space="preserve">
+    <value>Borrador</value>
+  </data>
+  <data name="ToolTip_Paint_FitCurve" xml:space="preserve">
+    <value>Ajustar a curva</value>
+  </data>
+  <data name="ToolTip_Paint_Stylus" xml:space="preserve">
+    <value>Habilitar sensibilidad a la presión del lápiz</value>
+  </data>
+  <data name="ToolTip_Paint_FillBG" xml:space="preserve">
+    <value>Rellenar fondo</value>
+  </data>
+  <data name="ToolTip_Paint_LoadImageBG" xml:space="preserve">
+    <value>Cargar imagen de fondo</value>
+  </data>
+  <data name="ToolTip_Paint_ClearDraw" xml:space="preserve">
+    <value>Limpiar dibujo</value>
+  </data>
+  <data name="ToolTip_Seed_New" xml:space="preserve">
+    <value>Nueva semilla</value>
+  </data>
+  <data name="ToolTip_Seed_Random" xml:space="preserve">
+    <value>Semillas aleatorias</value>
+  </data>
+  <data name="ToolTip_VideoTimeline_Clear" xml:space="preserve">
+    <value>Limpiar línea de tiempo</value>
+  </data>
+  <data name="ToolTip_VideoTimeline_Save" xml:space="preserve">
+    <value>Guardar video</value>
+  </data>
+  <data name="ToolTip_VideoTimeline_Extend" xml:space="preserve">
+    <value>Extender línea de tiempo</value>
+  </data>
+  <data name="ToolTip_VideoTimeline_Trim" xml:space="preserve">
+    <value>Recortar línea de tiempo</value>
+  </data>
+  <data name="ToolTip_VideoTimeline_ZoomIn" xml:space="preserve">
+    <value>Acercar</value>
+  </data>
+  <data name="ToolTip_VideoTimeline_ZoomOut" xml:space="preserve">
+    <value>Alejar</value>
+  </data>
+  <data name="ToolTip_VideoTimeline_FrameRemove" xml:space="preserve">
+    <value>Quitar fotogramas seleccionados</value>
+  </data>
+  <data name="ToolTip_VideoTimeline_FrameSave" xml:space="preserve">
+    <value>Guardar fotograma seleccionado en el historial</value>
+  </data>
+  <data name="ToolTip_VideoTimeline_SegmentSplit" xml:space="preserve">
+    <value>Dividir segmento</value>
+  </data>
+  <data name="ToolTip_VideoTimeline_SegmentCopy" xml:space="preserve">
+    <value>Copiar segmento</value>
+  </data>
+  <data name="ToolTip_VideoTimeline_SegmentUp" xml:space="preserve">
+    <value>Subir segmento</value>
+  </data>
+  <data name="ToolTip_VideoTimeline_SegmentDown" xml:space="preserve">
+    <value>Bajar segmento</value>
+  </data>
+  <data name="ToolTip_VideoTimeline_SegmentRemove" xml:space="preserve">
+    <value>Quitar segmento</value>
+  </data>
+  <data name="ToolTip_MemoryEstimate" xml:space="preserve">
+    <value>Estimación de modos de memoria</value>
+  </data>
+  <data name="ToolTip_Text_FormatEnable" xml:space="preserve">
+    <value>Habilitar formato del resultado (experimental)</value>
+  </data>
+  <data name="ToolTip_Text_FormatDisable" xml:space="preserve">
+    <value>Deshabilitar formato del resultado</value>
+  </data>
+  <data name="ToolTip_Text_ThinkingHide" xml:space="preserve">
+    <value>Ocultar razonamiento</value>
+  </data>
+  <data name="ToolTip_Text_ThinkingShow" xml:space="preserve">
+    <value>Mostrar razonamiento</value>
+  </data>
+  <data name="ToolTip_Text_ThinkingPanelHide" xml:space="preserve">
+    <value>Ocultar razonamiento y llamadas a herramientas</value>
+  </data>
+  <data name="ToolTip_Text_ThinkingPanelShow" xml:space="preserve">
+    <value>Mostrar razonamiento y llamadas a herramientas</value>
+  </data>
+  <data name="ToolTip_Theme" xml:space="preserve">
+    <value>Reinicie Amuse para aplicar el tema.</value>
+  </data>
+  <data name="ToolTip_UIScale" xml:space="preserve">
+    <value>El tamaño de la interfaz, ajustado a su pantalla.</value>
+  </data>
+  <data name="ToolTip_ModelFilterAll" xml:space="preserve">
+    <value>Se muestran todos los modelos; haga clic para mostrar solo los instalados</value>
+  </data>
+  <data name="ToolTip_ModelFilterInstalled" xml:space="preserve">
+    <value>Se muestran solo los modelos instalados; haga clic para mostrar todos</value>
+  </data>
+  <data name="ToolTip_EnvironmentFilterAll" xml:space="preserve">
+    <value>Se muestran todos los entornos; haga clic para mostrar solo los de sus dispositivos</value>
+  </data>
+  <data name="ToolTip_EnvironmentFilterDevices" xml:space="preserve">
+    <value>Se muestran solo los entornos de sus dispositivos; haga clic para mostrar todos</value>
+  </data>
+  <data name="ToolTip_GpuLayers" xml:space="preserve">
+    <value>Número de capas del modelo que se colocan en la GPU; -1 para todas. Con valores más bajos, las capas restantes pasan a la memoria del sistema.</value>
+  </data>
+  <data name="ToolTip_Threads" xml:space="preserve">
+    <value>Hilos de CPU usados para las capas en la memoria del sistema; 0 para el valor predeterminado.</value>
+  </data>
+  <data name="ToolTip_ContextSize" xml:space="preserve">
+    <value>Tokens máximos para la conversación y la respuesta; 0 usa el máximo del modelo. La memoria se ocupa a medida que crece la conversación.</value>
+  </data>
+  <data name="ToolTip_InitialContextSize" xml:space="preserve">
+    <value>Tokens reservados al cargar el modelo, mínimo 2048. El contexto se amplía desde este tamaño a medida que crece la conversación, hasta el tamaño de contexto.</value>
+  </data>
+  <data name="ToolTip_ContextGrowthSize" xml:space="preserve">
+    <value>Tokens que se añaden al contexto cada vez que la conversación necesita más, mínimo 2048. Los valores más bajos usan menos memoria pero amplían con más frecuencia.</value>
+  </data>
+  <data name="ToolTip_CacheOffload" xml:space="preserve">
+    <value>Mantiene la caché de la conversación (clave/valor) en la memoria de la GPU</value>
+  </data>
+  <data name="ToolTip_CacheType" xml:space="preserve">
+    <value>El tipo en que se guarda la caché de la conversación (clave/valor). Q8_0 y Q4_0 usan menos memoria con algo menos de calidad y requieren Flash Attention. El valor predeterminado es Float16.</value>
+  </data>
+  <data name="ToolTip_BackendReady" xml:space="preserve">
+    <value>El entorno del backend está instalado y listo para usar.</value>
+  </data>
+  <data name="ToolTip_BackendNotInstalled" xml:space="preserve">
+    <value>Compatible con este dispositivo, pero aún no está instalado. Instálelo desde Administrar entornos o la primera vez que cargue un modelo que lo use.</value>
+  </data>
+  <data name="ToolTip_BackendUnsupported" xml:space="preserve">
+    <value>Este backend no está disponible para este dispositivo.</value>
+  </data>
+  <data name="ToolTip_MemoryMode_StableDiffusionCpp_High" xml:space="preserve">
+    <value>Mantiene todos los pesos en la GPU.</value>
+  </data>
+  <data name="ToolTip_MemoryMode_StableDiffusionCpp_Medium" xml:space="preserve">
+    <value>Traslada los pesos a la memoria de la CPU y los mueve a la GPU cuando se necesitan.</value>
+  </data>
+  <data name="ToolTip_MemoryMode_StableDiffusionCpp_Low" xml:space="preserve">
+    <value>Traslada los pesos de difusión a la memoria de la CPU y el VAE, los codificadores de texto y otras partes al disco, y los carga cuando se necesitan.</value>
+  </data>
+  <data name="ToolTip_MemoryMode_StableDiffusionCpp_Balanced" xml:space="preserve">
+    <value>Ajuste automático: coloca los pesos automáticamente para que quepan en la VRAM disponible.</value>
+  </data>
+  <data name="ToolTip_MemoryMode_AudioCpp_High" xml:space="preserve">
+    <value>Mantiene el modelo completo cargado en la GPU.</value>
+  </data>
+  <data name="ToolTip_MemoryMode_AudioCpp_Medium" xml:space="preserve">
+    <value>Habilita el ahorro de memoria para reducir el uso de VRAM.</value>
+  </data>
+  <data name="ToolTip_MemoryMode_AudioCpp_Low" xml:space="preserve">
+    <value>Habilita el ahorro de memoria para reducir el uso de VRAM.</value>
+  </data>
+  <data name="ToolTip_MemoryMode_AudioCpp_Balanced" xml:space="preserve">
+    <value>Habilita el ahorro de memoria para reducir el uso de VRAM.</value>
+  </data>
+  <data name="ToolTip_MemoryMode_LlamaCpp_High" xml:space="preserve">
+    <value>Ejecuta todas las capas en la GPU y mantiene la caché KV en la GPU.</value>
+  </data>
+  <data name="ToolTip_MemoryMode_LlamaCpp_Medium" xml:space="preserve">
+    <value>Ejecuta todas las capas en la GPU y mantiene la caché KV en la memoria de la CPU. Ahorra VRAM con contextos largos.</value>
+  </data>
+  <data name="ToolTip_MemoryMode_LlamaCpp_Low" xml:space="preserve">
+    <value>Ejecuta todas las capas en la CPU y mantiene la caché KV en la memoria de la CPU. El más lento.</value>
+  </data>
+  <data name="ToolTip_MemoryMode_LlamaCpp_Balanced" xml:space="preserve">
+    <value>Usa los valores de Capas en GPU y Caché en GPU de las opciones de ejecución.</value>
+  </data>
+  <data name="ToolTip_WeightType" xml:space="preserve">
+    <value>Convierte los pesos del modelo a este tipo al cargarlo. Los tipos más pequeños usan menos memoria, pero cargan más despacio y pierden algo de calidad. La opción «Predeterminado» conserva el tipo original del modelo.</value>
+  </data>
+  <data name="ToolTip_ResetExecutionOptions" xml:space="preserve">
+    <value>Restablece todas las opciones a sus valores predeterminados. Guarde para aplicar.</value>
+  </data>
+  <data name="ToolTip_EnvironmentSetupDontAskAgain" xml:space="preserve">
+    <value>No volver a preguntar al iniciar si se desean instalar los entornos que faltan. Las actualizaciones necesarias se seguirán mostrando.</value>
+  </data>
+  <data name="ToolTip_UpscaleSeed" xml:space="preserve">
+    <value>Semilla para el ruido del escalador de video</value>
+  </data>
+  <data name="ToolTip_UpscaleTemporalChunkSize" xml:space="preserve">
+    <value>Número de fotogramas procesados por bloque; los valores más bajos usan menos memoria</value>
+  </data>
+  <data name="ToolTip_UpscaleTileSize" xml:space="preserve">
+    <value>Tamaño del mosaico en píxeles; los mosaicos más pequeños usan menos memoria. 0 usa el valor predeterminado</value>
+  </data>
+  <data name="ToolTip_UpscaleWindowSize" xml:space="preserve">
+    <value>Espaciado de los fotogramas de referencia: una ventana de 16 usa los fotogramas 0, 15, 30, etc. El último fotograma siempre se incluye</value>
+  </data>
+  <data name="ToolTip_HistoryFilterAudio" xml:space="preserve">
+    <value>Filtrar audio</value>
+  </data>
+  <data name="ToolTip_HistoryFilterClear" xml:space="preserve">
+    <value>Limpiar filtro</value>
+  </data>
+  <data name="ToolTip_HistoryFilterImage" xml:space="preserve">
+    <value>Filtrar imágenes</value>
+  </data>
+  <data name="ToolTip_HistoryFilterText" xml:space="preserve">
+    <value>Filtrar texto</value>
+  </data>
+  <data name="ToolTip_HistoryFilterVideo" xml:space="preserve">
+    <value>Filtrar videos</value>
+  </data>
+  <data name="ToolTip_AudioTimeline_SaveAudio" xml:space="preserve">
+    <value>Guardar audio</value>
+  </data>
+  <data name="ToolTip_AudioTimeline_SaveVideo" xml:space="preserve">
+    <value>Guardar el video de referencia con audio</value>
+  </data>
+  <data name="ToolTip_AudioTimeline_ReferenceRemove" xml:space="preserve">
+    <value>Quitar video de referencia</value>
+  </data>
+  <data name="ToolTip_AudioTimeline_ClipMove" xml:space="preserve">
+    <value>Mover clip al cabezal</value>
+  </data>
+  <data name="ToolTip_AudioTimeline_ClipTrimStart" xml:space="preserve">
+    <value>Recortar inicio del clip hasta el cabezal</value>
+  </data>
+  <data name="ToolTip_AudioTimeline_ClipTrimEnd" xml:space="preserve">
+    <value>Recortar final del clip hasta el cabezal</value>
+  </data>
+  <data name="ToolTip_AudioTimeline_ClipSplit" xml:space="preserve">
+    <value>Dividir clip en el cabezal</value>
+  </data>
+  <data name="ToolTip_AudioTimeline_ClipRestore" xml:space="preserve">
+    <value>Restaurar clip recortado</value>
+  </data>
+  <data name="ToolTip_AudioTimeline_ClipCopy" xml:space="preserve">
+    <value>Copiar clip</value>
+  </data>
+  <data name="ToolTip_AudioTimeline_ClipRemove" xml:space="preserve">
+    <value>Quitar clip</value>
+  </data>
+  <data name="ToolTip_VideoTimeline_ReferenceRemove" xml:space="preserve">
+    <value>Quitar audio de referencia</value>
+  </data>
+  <data name="ToolTip_GuidanceImage" xml:space="preserve">
+    <value>Escala de guía de imagen para las imágenes de edición y de referencia; 0 usa el valor predeterminado del modelo</value>
+  </data>
+  <data name="ToolTip_ShiftedTimestep" xml:space="preserve">
+    <value>Timestep desplazado que usan los modelos de timestep destilado; 0 lo desactiva</value>
+  </data>
+  <data name="ToolTip_Sigmas" xml:space="preserve">
+    <value>Programa de sigmas personalizado: una lista descendente separada por comas que termina en 0, por ejemplo 14.61, 7.8, 3.5, 0. Reemplaza el scheduler y el número de pasos</value>
+  </data>
+  <data name="ToolTip_SkipLayers" xml:space="preserve">
+    <value>Guía de capas omitidas: una lista de capas separadas por comas, como 7, 8, 9, que se aplica entre la fracción inicial y la final de los pasos. Una escala de 0 la desactiva</value>
+  </data>
+  <data name="ToolTip_SamplerArgs" xml:space="preserve">
+    <value>Argumentos adicionales del sampler que se pasan a stable-diffusion.cpp como pares key=value</value>
+  </data>
+  <data name="ToolTip_ClipSkip" xml:space="preserve">
+    <value>Número de capas finales del codificador de texto CLIP que se omiten; 0 usa el valor predeterminado del modelo</value>
+  </data>
+  <data name="ToolTip_MoeBoundary" xml:space="preserve">
+    <value>Punto entre 0 y 1 en el que el muestreo pasa del modelo de ruido alto al de ruido bajo; 0 usa el valor predeterminado de 0.875</value>
+  </data>
+  <data name="ToolTip_SeamlessTiling" xml:space="preserve">
+    <value>Envuelve la imagen por el borde para que el resultado forme un mosaico sin costuras en esa dirección</value>
+  </data>
+  <data name="ToolTip_LiveStart" xml:space="preserve">
+    <value>Transcribe el micrófono en vivo; el texto aparece mientras habla.</value>
+  </data>
+  <data name="ToolTip_LiveStop" xml:space="preserve">
+    <value>Deja de escuchar y completa la transcripción.</value>
+  </data>
+  <data name="ToolTip_FrameRate_Fixed" xml:space="preserve">
+    <value>Este modelo genera a una velocidad de fotogramas fija</value>
+  </data>
+  <data name="ToolTip_CacheMode" xml:space="preserve">
+    <value>Reutiliza resultados entre pasos de muestreo para acelerar la generación. EasyCache, DBCache, TaylorSeer y Cache-DiT son adecuados para modelos DiT, UCache para modelos UNet y Spectrum para ambos</value>
+  </data>
+  <data name="ToolTip_CacheRange" xml:space="preserve">
+    <value>La parte de los pasos de muestreo en la que se permite el uso de caché</value>
+  </data>
+  <data name="ToolTip_CacheThreshold" xml:space="preserve">
+    <value>Cuánto cambio se permite antes de volver a calcular un paso; un valor mayor es más rápido pero reduce la calidad, 0 usa el valor predeterminado</value>
+  </data>
+  <data name="ToolTip_CacheWarmupSteps" xml:space="preserve">
+    <value>Pasos que siempre se ejecutan antes de empezar a usar la caché, 0 usa el valor predeterminado</value>
+  </data>
+  <data name="ToolTip_FirstRunModelFolder" xml:space="preserve">
+    <value>Los modelos se descargan en una carpeta Models dentro de la ubicación que elija; escoja una unidad con mucho espacio libre.</value>
+  </data>
+  <data name="ToolTip_FrameChunk" xml:space="preserve">
+    <value>Genera videos largos en fragmentos, cada uno continúa desde el último fotograma del anterior. La duración ya no se limita a una sola pasada; los fragmentos más pequeños usan menos memoria</value>
+  </data>
+  <data name="ToolTip_FrameCount_Frames" xml:space="preserve">
+    <value>Ingrese la duración en fotogramas</value>
+  </data>
+  <data name="ToolTip_FrameCount_Seconds" xml:space="preserve">
+    <value>Ingrese la duración en segundos</value>
+  </data>
+  <data name="ToolTip_McpEnable" xml:space="preserve">
+    <value>Inicia este servidor y ofrece sus herramientas durante la conversación.</value>
+  </data>
+  <data name="ToolTip_McpIconCode" xml:space="preserve">
+    <value>El código de cualquier icono de Font Awesome, como f1e6.</value>
+  </data>
+  <data name="ToolTip_McpImport" xml:space="preserve">
+    <value>Agrega servidores desde un fragmento de configuración o el archivo de configuración de otra aplicación MCP.</value>
+  </data>
+  <data name="ToolTip_McpReconnect" xml:space="preserve">
+    <value>Reinicia el servidor y se conecta de nuevo.</value>
+  </data>
+  <data name="ToolTip_McpTest" xml:space="preserve">
+    <value>Inicia el servidor una vez y lista sus herramientas.</value>
+  </data>
+  <data name="ToolTip_ModelSearchFolders" xml:space="preserve">
+    <value>Usa archivos de modelos que otras aplicaciones, como ComfyUI, ya tienen, sin copiarlos ni descargarlos de nuevo.</value>
+  </data>
+  <data name="ToolTip_NavigateBack" xml:space="preserve">
+    <value>Atrás (Alt+Izquierda)</value>
+  </data>
+  <data name="ToolTip_NavigateForward" xml:space="preserve">
+    <value>Adelante (Alt+Derecha)</value>
+  </data>
+  <data name="ToolTip_QueueAll" xml:space="preserve">
+    <value>Pone en cola todos los modelos de la lista que no están instalados</value>
+  </data>
+  <data name="ToolTip_RescanModels" xml:space="preserve">
+    <value>Vuelve a buscar archivos de modelos, después de haber copiado archivos usted mismo en las carpetas de modelos o de búsqueda.</value>
+  </data>
+  <data name="ToolTip_SelectAudioRange" xml:space="preserve">
+    <value>Seleccione el rango del audio de origen que desea regenerar</value>
+  </data>
+  <data name="ToolTip_TrackName" xml:space="preserve">
+    <value>La pista sobre la que trabaja la tarea, p. ej. voces, guitarra, batería, bajo o piano</value>
+  </data>
+  <data name="ToolTip_Preset" xml:space="preserve">
+    <value>Una configuración guardada de las opciones. «Último uso» es la configuración que usó por última vez con este modelo</value>
+  </data>
+  <data name="ToolTip_PresetSave" xml:space="preserve">
+    <value>Guardar las opciones como preajuste</value>
+  </data>
+  <data name="ToolTip_PresetDelete" xml:space="preserve">
+    <value>Eliminar el preajuste seleccionado o restablecer "Último uso" a la configuración predeterminada del modelo</value>
+  </data>
+  <data name="ToolTip_PresetName" xml:space="preserve">
+    <value>El nombre del preajuste, el nombre de un preajuste existente lo reemplaza</value>
+  </data>
+  <data name="ToolTip_PresetConfirm" xml:space="preserve">
+    <value>Guardar el preajuste</value>
+  </data>
+  <data name="ToolTip_PresetCancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="ToolTip_Slideshow_MoveLeft" xml:space="preserve">
+    <value>Mover diapositiva antes</value>
+  </data>
+  <data name="ToolTip_Slideshow_MoveRight" xml:space="preserve">
+    <value>Mover diapositiva después</value>
+  </data>
+  <data name="ToolTip_Slideshow_Remove" xml:space="preserve">
+    <value>Quitar diapositivas seleccionadas</value>
+  </data>
+  <data name="ToolTip_Slideshow_RemoveAudio" xml:space="preserve">
+    <value>Quitar audio</value>
+  </data>
+  <data name="ToolTip_Slideshow_AudioTrack" xml:space="preserve">
+    <value>Pista de audio</value>
+  </data>
+  <data name="ToolTip_Slideshow_ImageTrack" xml:space="preserve">
+    <value>Pista de imágenes</value>
+  </data>
+  <data name="ToolTip_Slideshow_OverlayTrack" xml:space="preserve">
+    <value>Pista de superposición</value>
+  </data>
+  <data name="ToolTip_BlockedFileTypes" xml:space="preserve">
+    <value>Tipos de archivo que el botón Abrir de un archivo guardado no abrirá, separados por comas</value>
+  </data>
+  <data name="ToolTip_PromptRandom" xml:space="preserve">
+    <value>Hacer que el modelo de lenguaje invente un prompt nuevo, distinto de los que inventó antes</value>
+  </data>
+  <data name="ToolTip_PromptUnload" xml:space="preserve">
+    <value>Liberar el modelo de lenguaje cuando se cierra Prompt Studio, para que el modelo de imagen disponga de toda la memoria del dispositivo. Un modelo que ya estaba cargado permanece cargado.</value>
+  </data>
+  <data name="ToolTip_PromptEnhanceRun" xml:space="preserve">
+    <value>Reescribir el prompt en el modo seleccionado, conservando su sujeto. Sin prompt, las imágenes de referencia se describen como uno solo</value>
+  </data>
+  <data name="ToolTip_PromptVariations" xml:space="preserve">
+    <value>Escribir varios prompts distintos con el mismo sujeto</value>
+  </data>
+  <data name="ToolTip_PromptLayoutGenerate" xml:space="preserve">
+    <value>Hacer que el modelo de lenguaje planifique los elementos y sus cuadros a partir de la descripción</value>
+  </data>
+  <data name="ToolTip_PromptLayoutRemove" xml:space="preserve">
+    <value>Quitar el elemento seleccionado</value>
+  </data>
+  <data name="ToolTip_PromptLayoutClear" xml:space="preserve">
+    <value>Quitar todos los elementos</value>
+  </data>
+  <data name="ToolTip_PromptLayoutAdd" xml:space="preserve">
+    <value>Agregar un elemento en el centro del lienzo</value>
+  </data>
+  <data name="ToolTip_PromptLanguageModel" xml:space="preserve">
+    <value>El modelo de lenguaje que mejora prompts, escribe variaciones y planifica diseños. Se carga la primera vez que se usa</value>
+  </data>
+  <data name="ToolTip_PromptLanguageDevice" xml:space="preserve">
+    <value>El dispositivo en el que se ejecuta el modelo de lenguaje. Se usa el dispositivo del modelo de imagen hasta que elija uno, y la CPU cuando el dispositivo no tiene suficiente memoria libre</value>
+  </data>
+  <data name="ToolTip_PromptStudio" xml:space="preserve">
+    <value>Prompt Studio: mejore el prompt, o escriba uno nuevo, con un modelo de lenguaje</value>
+  </data>
+  <data name="ToolTip_PromptArtStyle" xml:space="preserve">
+    <value>El estilo artístico en el que se escribe el prompt. Con Cualquiera, un prompt aleatorio en modo Creativo recibe un estilo aleatorio</value>
+  </data>
+  <data name="ToolTip_PromptImages" xml:space="preserve">
+    <value>Imágenes y audio que recibe el modelo de lenguaje al escribir el prompt. Sin prompt, Mejorar describe las imágenes como uno solo</value>
+  </data>
+  <data name="ToolTip_PromptEnhanceClear" xml:space="preserve">
+    <value>Borrar la lista de prompts</value>
+  </data>
+  <data name="ToolTip_PromptStructure" xml:space="preserve">
+    <value>El prompt estructurado que se escribe. Se selecciona aquel con el que se entrenó el modelo cargado; elija otro para usarlo con cualquier modelo</value>
+  </data>
+  <data name="ToolTip_PromptResolution" xml:space="preserve">
+    <value>El tamaño con el que genera la vista; Usar prompt lo establece en la vista</value>
+  </data>
+  <data name="ToolTip_PromptProfile" xml:space="preserve">
+    <value>La plantilla con la que se escriben los prompts: la forma con la que se entrenó el modelo. Se selecciona la del modelo cargado, o lenguaje natural cuando no tiene ninguna; elija otra para probar sus prompts con este modelo</value>
+  </data>
+  <data name="ToolTip_PromptReset" xml:space="preserve">
+    <value>Restablecer las opciones a los valores predeterminados del modelo cargado</value>
+  </data>
+  <data name="ToolTip_PromptReferenceModel" xml:space="preserve">
+    <value>Las imágenes que Usar prompt entrega a la vista como imágenes de entrada, en este orden</value>
+  </data>
+  <data name="ToolTip_PromptReferenceCopy" xml:space="preserve">
+    <value>Agregar esta imagen a la otra lista de entradas; allí se recorta por separado</value>
+  </data>
+  <data name="ToolTip_PromptReferenceCrop" xml:space="preserve">
+    <value>Recortar esta entrada; el recorte se hace a partir de la imagen o el audio tal como se agregó</value>
+  </data>
+  <data name="ToolTip_MaskGrow" xml:space="preserve">
+    <value>Amplía la máscara esta cantidad de píxeles antes de generar, para repintar también los bordes y halos de una selección</value>
+  </data>
+  <data name="ToolTip_MaskFeather" xml:space="preserve">
+    <value>Con qué suavidad se funde el resultado con el original alrededor de la máscara; más allá se conservan los píxeles originales</value>
+  </data>
+  <data name="ToolTip_OutpaintFit" xml:space="preserve">
+    <value>Ajusta la imagen al lienzo</value>
+  </data>
+  <data name="ToolTip_OutpaintExpand" xml:space="preserve">
+    <value>Reduce la imagen para dejar este espacio extra a su alrededor</value>
+  </data>
+  <data name="ToolTip_OutpaintAnchor" xml:space="preserve">
+    <value>Dónde se coloca la imagen; el espacio libre alrededor se rellena</value>
+  </data>
+  <data name="ToolTip_OutpaintAspect" xml:space="preserve">
+    <value>Cambia a la resolución del modelo más cercana a esta forma</value>
+  </data>
+  <data name="ToolTip_MaskedArea" xml:space="preserve">
+    <value>«Reemplazar» pinta algo nuevo, describa lo que debe haber ahí o deje el prompt vacío para quitar lo que hay. «Editar» muestra al modelo lo que hay bajo la máscara, dígale qué cambiar</value>
+  </data>
+</root>

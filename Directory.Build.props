@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <Version>4.4.0</Version>
+    <PackageVersion>0.18.2</PackageVersion>
+    <Copyright>sa_ddam213 - 2026</Copyright>
+    <RepositoryUrl>https://github.com/saddam213/AmuseAI</RepositoryUrl>
+    <Authors>sa_ddam213</Authors>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <Configurations>Debug;Release;Release-Installer;</Configurations>
+    <PlatformTarget>x64</PlatformTarget>
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <TargetFrameworks>net10.0-windows10.0.17763.0</TargetFrameworks>
+  </PropertyGroup>
+</Project>

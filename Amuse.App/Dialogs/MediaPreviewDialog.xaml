@@ -1,0 +1,190 @@
+﻿<CommonControls:DialogControl x:Class="Amuse.App.Dialogs.MediaPreviewDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Amuse.App.Dialogs"
+        xmlns:CommonControls="clr-namespace:TensorStack.WPF.Controls;assembly=TensorStack.WPF"
+        xmlns:Common="clr-namespace:Amuse.App.Common"
+        Title="{CommonControls:Localize Title_MediaPreview}"
+        SizeToContent="Manual"
+        WindowStartupLocation="CenterOwner"
+        Icon="/Images/Icon.ico"
+        MinHeight="700"
+        MinWidth="1100"
+        MaxHeight="700"
+        MaxWidth="1100"
+        Style="{StaticResource {x:Type CommonControls:DialogControl}}">
+    <DockPanel DataContext="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:MediaPreviewDialog}}}" Margin="15, 15, 15, 10">
+
+        <!--Prev / Next / Close-->
+        <Grid DockPanel.Dock="Bottom" Height="30"  Margin="0,15,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Visibility="{Binding IsHistory, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <UniformGrid Columns="2">
+                    <Button Command="{Binding PrevCommand}" Width="100">
+                        <StackPanel Orientation="Horizontal">
+                            <CommonControls:FontAwesome Icon="f053" IconStyle="SharpSolid" Size="10" Color="{StaticResource AccentColour2}" Margin="0,1,7,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="{CommonControls:Localize Prev}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding NextCommand}" Width="100">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{CommonControls:Localize Next}" VerticalAlignment="Center"/>
+                            <CommonControls:FontAwesome Icon="f054" IconStyle="SharpSolid" Size="10" Color="{StaticResource AccentColour2}" Margin="7,1,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </UniformGrid>
+                <Border Style="{StaticResource TagBorder}" Margin="10,0,0,0" Padding="2,3">
+                    <TextBlock Style="{StaticResource TagTextBlock}" FontSize="11" Text="{Binding Position}"/>
+                </Border>
+            </StackPanel>
+            <Button HorizontalAlignment="Right" Content="{CommonControls:Localize Close}" Command="{Binding CancelCommand}" Width="100" IsDefault="True" IsCancel="True"/>
+        </Grid>
+
+        <DockPanel>
+
+            <!--Information-->
+            <Border DockPanel.Dock="Right" Width="400" Margin="10,0,0,0" Background="{StaticResource ContainerGlassBackground}" BorderBrush="{StaticResource DefaultBorderColor}" BorderThickness="1" Visibility="{Binding IsHistory, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                    <ContentControl Content="{Binding HistoryCollection.CurrentItem}" Focusable="False" Margin="0,10,0,10" />
+                </ScrollViewer>
+            </Border>
+
+            <!--Media-->
+            <Grid>
+                <CommonControls:ImageElement 
+                    IsLoadEnabled="False" 
+                    IsLoadOverlayEnabled="False" 
+                    IsSaveOverlayEnabled="False" 
+                    IsRemoveEnabled="False"
+                    Source="{Binding CurrentImage}"
+                    Progress="{Binding Progress}"
+                    Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Image}"/>
+
+                <CommonControls:VideoStreamElement
+                    IsReplayEnabled="True"
+                    IsAutoPlayEnabled="True"
+                    IsLoadEnabled="False"
+                    IsLoadOverlayEnabled="False" 
+                    IsSaveEnabled="True" 
+                    IsRemoveEnabled="False"
+                    IsFrameViewerEnabled="True"
+                    IsInputEnabled="True"
+                    Source="{Binding CurrentVideoStream}" 
+                    Progress="{Binding Progress}"
+                    Volume="{Binding Settings.VolumeOutput, Mode=TwoWay}"
+                    IsVolumeMute="{Binding Settings.IsVolumeOutputMute, Mode=TwoWay}"
+                    Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Video}"/>
+
+                <CommonControls:AudioStreamElement
+                    IsReplayEnabled="True"
+                    IsAutoPlayEnabled="True"
+                    IsLoadEnabled="False"
+                    IsSaveEnabled="True" 
+                    IsRemoveEnabled="False"
+                    IsInputEnabled="True"
+                    Source="{Binding CurrentAudioStream}"
+                    Volume="{Binding Settings.VolumeOutput, Mode=TwoWay}"
+                    IsVolumeMute="{Binding Settings.IsVolumeOutputMute, Mode=TwoWay}"
+                    Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Audio}"/>
+
+                <Border BorderBrush="{StaticResource ButtonBorderBrush}" Background="{StaticResource ContainerGlassBackground}" BorderThickness="1" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Text}">
+                    <DockPanel>
+
+                        <!--Controls-->
+                        <DockPanel DockPanel.Dock="Bottom" Margin="-1,0,-1,-1" Height="70">
+
+                            <!--Progress-->
+                            <Grid DockPanel.Dock="Top" Height="19">
+                                <CommonControls:ProgressElement Height="6" Margin="4,1" Progress="{Binding Progress, Mode=OneWay}" VerticalAlignment="Center"/>
+                            </Grid>
+
+                            <!--Save/Copy-->
+                            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                                <Button
+                                    ToolTip="{CommonControls:Localize ToolTip_Text_SaveResponseFile}"
+                                    ToolTipService.Placement="Top"
+                                    ToolTipService.InitialShowDelay="600"
+                                    Command="{Binding SaveCommand, ElementName=TextControl, Mode=OneWay}"
+                                    CommandParameter="{StaticResource False}"
+                                    Width="{Binding ActualHeight, RelativeSource={RelativeSource Self}, Mode=OneWay}">
+                                    <CommonControls:FontAwesome Icon="f0c7" />
+                                </Button>
+                                <Button
+                                    ToolTip="{CommonControls:Localize ToolTip_Text_CopyResponseText}"
+                                    ToolTipService.Placement="Top"
+                                    ToolTipService.InitialShowDelay="600"
+                                    Command="{Binding CopyCommand, ElementName=TextControl, Mode=OneWay}"
+                                    CommandParameter="{StaticResource False}"
+                                    Width="{Binding ActualHeight, RelativeSource={RelativeSource Self}, Mode=OneWay}">
+                                    <CommonControls:FontAwesome Icon="e8c6" />
+                                </Button>
+                                <Button
+                                    ToolTip="{CommonControls:Localize ToolTip_Text_CopyResponseHtml}"
+                                    ToolTipService.Placement="Top"
+                                    ToolTipService.InitialShowDelay="600"
+                                    Command="{Binding CopyCommand, ElementName=TextControl, Mode=OneWay}"
+                                    CommandParameter="{StaticResource True}"
+                                    Width="{Binding ActualHeight, RelativeSource={RelativeSource Self}, Mode=OneWay}">
+                                    <CommonControls:FontAwesome Icon="e83d" />
+                                </Button>
+                            </StackPanel>
+
+                            <!--View-->
+                            <UniformGrid DockPanel.Dock="Left" Rows="1" Height="26" VerticalAlignment="Center" Margin="10,0,0,0">
+                                <CommonControls:ToggleButton
+                                    Width="30"
+                                    IconTrue="f56c"
+                                    IconFalse="f56c"
+                                    SizeTrue="11"
+                                    SizeFalse="11"
+                                    ColorTrue="{StaticResource ToggleIconOnColour}"
+                                    ColorFalse="{StaticResource ToggleIconOffColour}"
+                                    ToolTipTrue="{CommonControls:Localize ToolTip_Text_FormatDisable}"
+                                    ToolTipFalse="{CommonControls:Localize ToolTip_Text_FormatEnable}"
+                                    ToolTipPlacement="Top"
+                                    ToolTipInitialDelay="600"
+                                    IsChecked="{Binding IsTextMarkdownEnabled, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
+                                <CommonControls:ToggleButton
+                                    Width="30"
+                                    IconTrue="e687"
+                                    IconFalse="e687"
+                                    SizeTrue="11"
+                                    SizeFalse="11"
+                                    ColorTrue="{StaticResource ToggleIconOnColour}"
+                                    ColorFalse="{StaticResource ToggleIconOffColour}"
+                                    ToolTipTrue="{CommonControls:Localize ToolTip_Text_ThinkingHide}"
+                                    ToolTipFalse="{CommonControls:Localize ToolTip_Text_ThinkingShow}"
+                                    ToolTipPlacement="Top"
+                                    ToolTipInitialDelay="600"
+                                    IsChecked="{Binding IsTextThinkingVisible, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
+                            </UniformGrid>
+
+                            <!--Text Info-->
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,10,4">
+                                <TextBlock Text="{CommonControls:Localize Length, Append=:}" Margin="0,0,3,0" Opacity=".7" VerticalAlignment="Center" FontStyle="Italic" FontSize="11"/>
+                                <TextBlock Text="{Binding Length, ElementName=TextControl, FallbackValue=0, Mode=OneWay}"/>
+                            </StackPanel>
+
+                        </DockPanel>
+
+                        <!--Text-->
+                        <CommonControls:MarkdownElement
+                            x:Name="TextControl"
+                            IsInputEnabled="True"
+                            IsContextMenuEnabled="True"
+                            IsScrollToBottomEnabled="False"
+                            IsMarkdownEnabled="{Binding IsTextMarkdownEnabled, Mode=OneWay}"
+                            IsThinkingVisible="{Binding IsTextThinkingVisible, Mode=TwoWay}"
+                            Settings="{Binding Settings, Mode=OneWay}"
+                            Markdown="{Binding CurrentText.Text, Mode=OneWay}"/>
+                    </DockPanel>
+                </Border>
+
+            </Grid>
+
+         
+        </DockPanel>
+
+    </DockPanel>
+</CommonControls:DialogControl>
